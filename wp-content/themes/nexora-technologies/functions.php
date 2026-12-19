@@ -8,6 +8,7 @@
 defined( 'ABSPATH' ) || exit;
 
 require_once get_template_directory() . '/inc/hero.php';
+require_once get_template_directory() . '/inc/particle-agent.php';
 require_once get_template_directory() . '/inc/customizer.php';
 
 /**
@@ -61,22 +62,38 @@ function nexora_enqueue_assets() {
 		null
 	);
 
-	if ( ! is_front_page() ) {
-		return;
+	if ( is_front_page() ) {
+		wp_enqueue_style(
+			'nexora-hero',
+			$theme_uri . '/assets/css/hero.css',
+			array( 'nexora-style', 'nexora-fonts' ),
+			nexora_asset_version( '/assets/css/hero.css' )
+		);
+
+		wp_enqueue_script(
+			'nexora-aether-hero',
+			$theme_uri . '/assets/js/aether-hero.js',
+			array(),
+			nexora_asset_version( '/assets/js/aether-hero.js' ),
+			array(
+				'in_footer' => true,
+				'strategy'  => 'defer',
+			)
+		);
 	}
 
 	wp_enqueue_style(
-		'nexora-hero',
-		$theme_uri . '/assets/css/hero.css',
+		'nexora-particle-agent',
+		$theme_uri . '/assets/css/particle-agent.css',
 		array( 'nexora-style', 'nexora-fonts' ),
-		nexora_asset_version( '/assets/css/hero.css' )
+		nexora_asset_version( '/assets/css/particle-agent.css' )
 	);
 
 	wp_enqueue_script(
-		'nexora-aether-hero',
-		$theme_uri . '/assets/js/aether-hero.js',
+		'nexora-particle-agent',
+		$theme_uri . '/assets/js/particle-agent.js',
 		array(),
-		nexora_asset_version( '/assets/js/aether-hero.js' ),
+		nexora_asset_version( '/assets/js/particle-agent.js' ),
 		array(
 			'in_footer' => true,
 			'strategy'  => 'defer',
