@@ -1,0 +1,277 @@
+/* ==========================================================================
+   Nexora Technologies — About section
+   ========================================================================== */
+
+.nx-about {
+	position: relative;
+	overflow: hidden;
+	isolation: isolate;
+	padding: clamp(4.5rem, 9vw, 7.5rem) clamp(1.25rem, 5vw, 4rem);
+	background:
+		radial-gradient(56% 50% at 8% 0%, rgba(37, 99, 235, 0.18) 0%, rgba(37, 99, 235, 0) 70%),
+		linear-gradient(180deg, var(--nx-navy-950) 0%, #040b1e 54%, var(--nx-navy-950) 100%);
+	color: var(--nx-white);
+}
+
+.nx-about::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	background-image:
+		linear-gradient(rgba(125, 211, 252, 0.04) 1px, transparent 1px),
+		linear-gradient(90deg, rgba(125, 211, 252, 0.04) 1px, transparent 1px);
+	background-size: 72px 72px;
+	mask-image: radial-gradient(ellipse 62% 72% at 24% 42%, #000 0%, transparent 74%);
+	-webkit-mask-image: radial-gradient(ellipse 62% 72% at 24% 42%, #000 0%, transparent 74%);
+	pointer-events: none;
+}
+
+.nx-about::after {
+	content: "";
+	position: absolute;
+	top: 0;
+	left: 50%;
+	width: min(100%, 78rem);
+	height: 1px;
+	background: linear-gradient(
+		90deg,
+		rgba(125, 211, 252, 0) 0%,
+		rgba(125, 211, 252, 0.35) 22%,
+		rgba(34, 211, 238, 0.8) 50%,
+		rgba(125, 211, 252, 0.35) 78%,
+		rgba(125, 211, 252, 0) 100%
+	);
+	box-shadow: 0 0 28px rgba(34, 211, 238, 0.22);
+	transform: translateX(-50%);
+	pointer-events: none;
+}
+
+.nx-about__inner {
+	width: 100%;
+	max-width: 78rem;
+	margin: 0 auto;
+}
+
+.nx-about__top {
+	display: grid;
+	grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+	gap: clamp(2.25rem, 5.5vw, 5rem);
+	align-items: center;
+}
+
+.nx-about__visual {
+	min-width: 0;
+}
+
+.nx-about__visual .nx-agent__stage--embedded {
+	width: 100%;
+	max-width: none;
+	height: clamp(380px, 42vw, 540px);
+	margin: 0;
+	border: 0;
+	border-radius: 0;
+	background: transparent;
+	box-shadow: none;
+}
+
+.nx-about__visual .nx-agent__stage--embedded::before {
+	background:
+		radial-gradient(50% 55% at 50% 46%, rgba(34, 211, 238, 0.14) 0%, rgba(34, 211, 238, 0) 72%),
+		radial-gradient(42% 45% at 50% 100%, rgba(37, 99, 235, 0.18) 0%, rgba(37, 99, 235, 0) 72%);
+}
+
+.nx-about__eyebrow {
+	margin: 0 0 0.9rem;
+	font-family: var(--nx-font-heading);
+	font-size: 0.75rem;
+	font-weight: 600;
+	letter-spacing: 0.18em;
+	text-transform: uppercase;
+	color: var(--nx-cyan-300);
+}
+
+.nx-about__title {
+	margin: 0;
+	max-width: 34rem;
+	font-family: var(--nx-font-heading);
+	font-size: clamp(2rem, 4.2vw, 3.35rem);
+	font-weight: 700;
+	line-height: 1.06;
+	letter-spacing: -0.03em;
+	color: var(--nx-white);
+	text-wrap: balance;
+}
+
+.nx-about__highlight {
+	background-image: linear-gradient(100deg, #a5d8ff 0%, #4cc3ff 42%, #22d3ee 100%);
+	-webkit-background-clip: text;
+	background-clip: text;
+	color: transparent;
+	-webkit-text-fill-color: transparent;
+	filter: drop-shadow(0 6px 26px rgba(56, 189, 248, 0.24));
+}
+
+.nx-about__lead {
+	margin: clamp(1.25rem, 2.4vw, 1.75rem) 0 0;
+	max-width: 38rem;
+	font-family: var(--nx-font-body);
+	font-size: clamp(1.0625rem, 1.4vw, 1.22rem);
+	line-height: 1.68;
+	color: rgba(226, 232, 240, 0.92);
+	text-wrap: pretty;
+}
+
+.nx-about__body {
+	margin: clamp(0.9rem, 1.8vw, 1.15rem) 0 0;
+	max-width: 37rem;
+	font-family: var(--nx-font-body);
+	font-size: clamp(0.98rem, 1.1vw, 1.04rem);
+	line-height: 1.72;
+	color: var(--nx-text-muted);
+	text-wrap: pretty;
+}
+
+/* ---------- Mission / Vision cards ---------- */
+
+.nx-about__pillars {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 1rem;
+	margin-top: clamp(2rem, 4.5vw, 3.25rem);
+}
+
+.nx-about__card {
+	position: relative;
+	overflow: hidden;
+	padding: clamp(1.4rem, 2.4vw, 1.9rem);
+	border: 1px solid rgba(125, 211, 252, 0.14);
+	border-radius: 20px;
+	background:
+		linear-gradient(145deg, rgba(11, 31, 92, 0.42) 0%, rgba(6, 18, 51, 0.26) 100%);
+	box-shadow:
+		inset 0 1px 0 rgba(255, 255, 255, 0.06),
+		0 24px 60px -38px rgba(37, 99, 235, 0.55);
+	transition:
+		transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+		border-color 0.3s ease,
+		box-shadow 0.3s ease;
+}
+
+.nx-about__card::before {
+	content: "";
+	position: absolute;
+	top: -45%;
+	right: -22%;
+	width: 62%;
+	height: 120%;
+	border-radius: 50%;
+	background: radial-gradient(circle, rgba(34, 211, 238, 0.14) 0%, rgba(34, 211, 238, 0) 68%);
+	pointer-events: none;
+}
+
+.nx-about__card::after {
+	content: "";
+	position: absolute;
+	top: 0;
+	left: 1.5rem;
+	right: 1.5rem;
+	height: 1px;
+	background: linear-gradient(90deg, transparent, rgba(125, 211, 252, 0.45), transparent);
+	pointer-events: none;
+}
+
+.nx-about__card-icon {
+	display: grid;
+	place-items: center;
+	width: 42px;
+	height: 42px;
+	margin-bottom: 1rem;
+	border: 1px solid rgba(34, 211, 238, 0.22);
+	border-radius: 12px;
+	background: rgba(34, 211, 238, 0.09);
+	color: var(--nx-cyan-300);
+	box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.nx-about__card-title {
+	margin: 0 0 0.55rem;
+	font-family: var(--nx-font-heading);
+	font-size: clamp(1.15rem, 1.5vw, 1.32rem);
+	font-weight: 600;
+	line-height: 1.2;
+	letter-spacing: -0.01em;
+	color: var(--nx-white);
+}
+
+.nx-about__card-text {
+	margin: 0;
+	font-family: var(--nx-font-body);
+	font-size: 0.98rem;
+	line-height: 1.68;
+	color: var(--nx-text-muted);
+	text-wrap: pretty;
+}
+
+@media (hover: hover) and (pointer: fine) {
+	.nx-about__card:hover {
+		transform: translateY(-3px);
+		border-color: rgba(125, 211, 252, 0.3);
+		box-shadow:
+			inset 0 1px 0 rgba(255, 255, 255, 0.08),
+			0 30px 70px -36px rgba(37, 99, 235, 0.68),
+			0 0 30px rgba(34, 211, 238, 0.08);
+	}
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 900px) {
+	.nx-about__top {
+		grid-template-columns: 1fr;
+		gap: 1.5rem;
+	}
+
+	.nx-about__title,
+	.nx-about__lead,
+	.nx-about__body {
+		max-width: 46rem;
+	}
+
+	.nx-about__visual .nx-agent__stage--embedded {
+		height: clamp(360px, 62vw, 480px);
+	}
+
+	.nx-about__pillars {
+		grid-template-columns: 1fr;
+		margin-top: 2rem;
+	}
+}
+
+@media (max-width: 640px) {
+	.nx-about {
+		padding: 3.5rem 1.125rem 4rem;
+	}
+
+	.nx-about__visual .nx-agent__stage--embedded {
+		height: clamp(330px, 92vw, 420px);
+	}
+
+	.nx-about__pillars {
+		gap: 0.85rem;
+	}
+
+	.nx-about__card {
+		border-radius: 16px;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.nx-about__card {
+		transition: none;
+	}
+
+	.nx-about__card:hover {
+		transform: none;
+	}
+}

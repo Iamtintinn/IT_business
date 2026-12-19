@@ -7,13 +7,5 @@
 
 get_header();
 get_template_part( 'template-parts/hero' );
-get_template_part(
-	'template-parts/particle-agent',
-	null,
-	array(
-		'eyebrow'  => '',
-		'title'    => '',
-		'subtitle' => '',
-	)
-);
+get_template_part( 'template-parts/about' );
 get_footer();

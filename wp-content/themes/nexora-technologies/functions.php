@@ -9,6 +9,7 @@ defined( 'ABSPATH' ) || exit;
 
 require_once get_template_directory() . '/inc/hero.php';
 require_once get_template_directory() . '/inc/particle-agent.php';
+require_once get_template_directory() . '/inc/about.php';
 require_once get_template_directory() . '/inc/customizer.php';
 
 /**
@@ -98,6 +99,13 @@ function nexora_enqueue_assets() {
 			'in_footer' => true,
 			'strategy'  => 'defer',
 		)
+	);
+
+	wp_enqueue_style(
+		'nexora-about',
+		$theme_uri . '/assets/css/about.css',
+		array( 'nexora-style', 'nexora-fonts' ),
+		nexora_asset_version( '/assets/css/about.css' )
 	);
 }
 add_action( 'wp_enqueue_scripts', 'nexora_enqueue_assets' );

@@ -12,8 +12,7 @@ defined( 'ABSPATH' ) || exit;
 
 $defaults = nexora_particle_agent_defaults();
 $args     = isset( $args ) && is_array( $args ) ? wp_parse_args( $args, $defaults ) : $defaults;
-$states   = nexora_particle_agent_states();
-$ids      = wp_list_pluck( $states, 'id' );
+$ids      = wp_list_pluck( nexora_particle_agent_states(), 'id' );
 
 if ( ! in_array( $args['default_state'], $ids, true ) ) {
 	$args['default_state'] = $defaults['default_state'];
@@ -55,22 +54,6 @@ $section_label = '' !== $args['title'] ? ' aria-labelledby="' . esc_attr( $title
 			<canvas class="nx-agent__canvas" data-nx-agent-canvas aria-hidden="true"></canvas>
 			<div class="nx-agent__slot-wrap" aria-hidden="true">
 				<div class="nx-agent__slot" data-nx-agent-slot></div>
-			</div>
-
-			<div class="nx-agent__controls" role="radiogroup" aria-label="<?php esc_attr_e( 'Agent state', 'nexora-technologies' ); ?>">
-				<?php foreach ( $states as $state ) : ?>
-					<button
-						type="button"
-						class="nx-agent__state"
-						role="radio"
-						aria-checked="<?php echo $state['id'] === $args['default_state'] ? 'true' : 'false'; ?>"
-						tabindex="<?php echo $state['id'] === $args['default_state'] ? '0' : '-1'; ?>"
-						data-nx-agent-state="<?php echo esc_attr( $state['id'] ); ?>"
-						title="<?php echo esc_attr( $state['note'] ); ?>"
-					>
-						<?php echo esc_html( $state['label'] ); ?>
-					</button>
-				<?php endforeach; ?>
 			</div>
 		</div>
 <?php if ( ! $embedded ) : ?>
