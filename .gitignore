@@ -1,0 +1,22 @@
+# WordPress configuration
+wp-config.php
+
+# WordPress core
+wp-admin/
+wp-includes/
+
+# User uploads
+wp-content/uploads/
+
+# Cache
+wp-content/cache/
+
+# Logs
+*.log
+
+# Mac files
+.DS_Store
+
+# Environment files
+.env
+.env.*

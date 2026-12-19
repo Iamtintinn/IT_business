@@ -1,0 +1,108 @@
+<?php
+/**
+ * Theme bootstrap for Nexora Technologies.
+ *
+ * @package Nexora_Technologies
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+require_once get_template_directory() . '/inc/hero.php';
+require_once get_template_directory() . '/inc/customizer.php';
+
+/**
+ * Register theme supports.
+ */
+function nexora_theme_setup() {
+	load_theme_textdomain( 'nexora-technologies', get_template_directory() . '/languages' );
+
+	add_theme_support( 'title-tag' );
+	add_theme_support( 'responsive-embeds' );
+	add_theme_support(
+		'html5',
+		array( 'search-form', 'gallery', 'caption', 'style', 'script' )
+	);
+}
+add_action( 'after_setup_theme', 'nexora_theme_setup' );
+
+/**
+ * Cache-busting version for a theme asset.
+ *
+ * @param string $relative_path Path relative to the theme root, e.g. '/assets/css/hero.css'.
+ * @return string
+ */
+function nexora_asset_version( $relative_path ) {
+	$file = get_template_directory() . $relative_path;
+
+	if ( file_exists( $file ) ) {
+		return (string) filemtime( $file );
+	}
+
+	return (string) wp_get_theme()->get( 'Version' );
+}
+
+/**
+ * Enqueue front-end styles and scripts.
+ */
+function nexora_enqueue_assets() {
+	$theme_uri = get_template_directory_uri();
+
+	wp_enqueue_style(
+		'nexora-style',
+		get_stylesheet_uri(),
+		array(),
+		nexora_asset_version( '/style.css' )
+	);
+
+	wp_enqueue_style(
+		'nexora-fonts',
+		'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap',
+		array(),
+		null
+	);
+
+	if ( ! is_front_page() ) {
+		return;
+	}
+
+	wp_enqueue_style(
+		'nexora-hero',
+		$theme_uri . '/assets/css/hero.css',
+		array( 'nexora-style', 'nexora-fonts' ),
+		nexora_asset_version( '/assets/css/hero.css' )
+	);
+
+	wp_enqueue_script(
+		'nexora-aether-hero',
+		$theme_uri . '/assets/js/aether-hero.js',
+		array(),
+		nexora_asset_version( '/assets/js/aether-hero.js' ),
+		array(
+			'in_footer' => true,
+			'strategy'  => 'defer',
+		)
+	);
+}
+add_action( 'wp_enqueue_scripts', 'nexora_enqueue_assets' );
+
+/**
+ * Add preconnect hints for Google Fonts.
+ *
+ * @param array  $urls          Resource hint URLs.
+ * @param string $relation_type Hint type.
+ * @return array
+ */
+function nexora_resource_hints( $urls, $relation_type ) {
+	if ( 'preconnect' === $relation_type ) {
+		$urls[] = array(
+			'href' => 'https://fonts.googleapis.com',
+		);
+		$urls[] = array(
+			'href'        => 'https://fonts.gstatic.com',
+			'crossorigin' => 'anonymous',
+		);
+	}
+
+	return $urls;
+}
+add_filter( 'wp_resource_hints', 'nexora_resource_hints', 10, 2 );
