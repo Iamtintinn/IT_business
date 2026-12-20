@@ -1,0 +1,650 @@
+/* ==========================================================================
+   Nexora Technologies — Featured Projects (Agent Scan Carousel)
+   ========================================================================== */
+
+.nx-scan {
+	position: relative;
+	overflow: hidden;
+	isolation: isolate;
+	padding: clamp(4.5rem, 9vw, 7.5rem) 0 clamp(3.25rem, 6vw, 5rem);
+	background:
+		radial-gradient(58% 50% at 50% 0%, rgba(34, 211, 238, 0.08) 0%, rgba(34, 211, 238, 0) 72%),
+		linear-gradient(180deg, var(--nx-navy-950) 0%, #040b1e 54%, var(--nx-navy-950) 100%);
+	color: var(--nx-white);
+}
+
+.nx-scan::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	background-image:
+		linear-gradient(rgba(125, 211, 252, 0.045) 1px, transparent 1px),
+		linear-gradient(90deg, rgba(125, 211, 252, 0.045) 1px, transparent 1px);
+	background-size: 72px 72px;
+	-webkit-mask-image: radial-gradient(ellipse 72% 70% at 50% 46%, #000 0%, transparent 78%);
+	mask-image: radial-gradient(ellipse 72% 70% at 50% 46%, #000 0%, transparent 78%);
+	pointer-events: none;
+}
+
+.nx-scan::after {
+	content: "";
+	position: absolute;
+	top: 0;
+	left: 50%;
+	width: min(100%, 78rem);
+	height: 1px;
+	background: linear-gradient(
+		90deg,
+		rgba(125, 211, 252, 0) 0%,
+		rgba(125, 211, 252, 0.35) 22%,
+		rgba(34, 211, 238, 0.8) 50%,
+		rgba(125, 211, 252, 0.35) 78%,
+		rgba(125, 211, 252, 0) 100%
+	);
+	box-shadow: 0 0 28px rgba(34, 211, 238, 0.22);
+	transform: translateX(-50%);
+	pointer-events: none;
+}
+
+.nx-scan__inner {
+	width: 100%;
+	max-width: 78rem;
+	margin: 0 auto;
+	padding-inline: clamp(1.25rem, 5vw, 4rem);
+}
+
+/* ---------- Heading ---------- */
+
+.nx-scan__header {
+	display: grid;
+	grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+	align-items: end;
+	gap: clamp(2rem, 5vw, 4.5rem);
+}
+
+.nx-scan__eyebrow {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.7rem;
+	margin: 0 0 1.15rem;
+	font-family: var(--nx-font-heading);
+	font-size: 0.73rem;
+	font-weight: 700;
+	line-height: 1;
+	letter-spacing: 0.2em;
+	text-transform: uppercase;
+	color: var(--nx-cyan-300);
+}
+
+.nx-scan__eyebrow::before {
+	content: "";
+	width: 1.9rem;
+	height: 1px;
+	background: var(--nx-cyan-400);
+	box-shadow: 0 0 12px rgba(34, 211, 238, 0.75);
+}
+
+.nx-scan__title {
+	margin: 0;
+	font-family: var(--nx-font-heading);
+	font-size: clamp(2.25rem, 4.9vw, 4.05rem);
+	font-weight: 700;
+	line-height: 0.99;
+	letter-spacing: -0.045em;
+	text-wrap: balance;
+}
+
+.nx-scan__title-main {
+	display: block;
+	color: var(--nx-white);
+}
+
+.nx-scan__title-italic {
+	display: block;
+	margin-top: 0.1em;
+	padding-right: 0.06em;
+	font-style: italic;
+	font-weight: 500;
+	font-size: 0.93em;
+	line-height: 1.05;
+	letter-spacing: -0.035em;
+	background-image: linear-gradient(100deg, #a5d8ff 0%, #4cc3ff 44%, #22d3ee 100%);
+	-webkit-background-clip: text;
+	background-clip: text;
+	color: transparent;
+	-webkit-text-fill-color: transparent;
+	filter: drop-shadow(0 6px 26px rgba(56, 189, 248, 0.22));
+}
+
+.nx-scan__copy {
+	max-width: 35rem;
+	padding-bottom: 0.3rem;
+}
+
+.nx-scan__desc {
+	margin: 0;
+	font-family: var(--nx-font-body);
+	font-size: clamp(1rem, 1.3vw, 1.08rem);
+	line-height: 1.7;
+	color: var(--nx-text-muted);
+	text-wrap: pretty;
+}
+
+.nx-scan__cta {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.65rem;
+	min-height: 3.05rem;
+	margin-top: clamp(1.35rem, 2.4vw, 1.85rem);
+	padding: 0.85rem 1.45rem;
+	border-radius: 999px;
+	background-image: linear-gradient(120deg, #2563eb 0%, #1d4ed8 42%, #0ea5e9 100%);
+	background-size: 170% 100%;
+	background-position: 0% 50%;
+	color: var(--nx-white);
+	font-family: var(--nx-font-heading);
+	font-size: 0.95rem;
+	font-weight: 600;
+	line-height: 1;
+	letter-spacing: 0.01em;
+	text-decoration: none;
+	box-shadow:
+		inset 0 1px 0 rgba(255, 255, 255, 0.25),
+		inset 0 0 0 1px rgba(96, 165, 250, 0.35),
+		0 12px 32px -8px rgba(37, 99, 235, 0.65);
+	transition:
+		transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+		box-shadow 0.3s ease,
+		background-position 0.45s ease;
+}
+
+.nx-scan__cta svg {
+	width: 1.05rem;
+	height: 1.05rem;
+	flex: none;
+	transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nx-scan__cta:focus-visible {
+	outline: 2px solid var(--nx-cyan-300);
+	outline-offset: 3px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+	.nx-scan__cta:hover {
+		transform: translateY(-2px);
+		background-position: 100% 50%;
+		box-shadow:
+			inset 0 1px 0 rgba(255, 255, 255, 0.3),
+			inset 0 0 0 1px rgba(125, 211, 252, 0.5),
+			0 18px 40px -10px rgba(56, 130, 246, 0.8),
+			0 0 28px rgba(34, 211, 238, 0.35);
+	}
+
+	.nx-scan__cta:hover svg {
+		transform: translateX(3px);
+	}
+}
+
+/* ---------- Scanner stage ---------- */
+
+.nx-scan__stage {
+	position: relative;
+	width: 100%;
+	height: 600px;
+	margin-top: clamp(2.75rem, 6vw, 4.5rem);
+	outline: none;
+	cursor: grab;
+	touch-action: pan-y;
+	-webkit-user-select: none;
+	user-select: none;
+	-webkit-tap-highlight-color: transparent;
+}
+
+.nx-scan__stage.is-dragging {
+	cursor: grabbing;
+}
+
+.nx-scan__stage:focus-visible {
+	box-shadow: inset 0 0 0 2px rgba(103, 232, 249, 0.7), inset 0 0 42px rgba(34, 211, 238, 0.08);
+}
+
+.nx-scan__fade {
+	position: absolute;
+	inset: 0;
+	z-index: 1;
+	overflow: hidden;
+	pointer-events: none;
+	-webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 6%, #000 100%);
+	mask-image: linear-gradient(90deg, transparent 0%, #000 6%, #000 100%);
+}
+
+.nx-scan__cards {
+	position: absolute;
+	inset: 0;
+}
+
+.nx-scan__card {
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 800px;
+	height: 500px;
+	transform-origin: 0 0;
+	opacity: 0;
+	transition: opacity 0.45s ease;
+	will-change: transform;
+	pointer-events: none;
+}
+
+.nx-scan__stage.is-ready .nx-scan__card {
+	opacity: 1;
+}
+
+/* ---------- Semantic markup side (left of beam) ---------- */
+
+.nx-scan__code {
+	position: absolute;
+	inset: 0;
+	display: grid;
+	grid-template-columns: minmax(0, 1.16fr) minmax(0, 0.84fr);
+	padding: 30px 26px 30px 34px;
+	font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+	font-size: 13px;
+	line-height: 1.45;
+	color: rgba(226, 232, 240, 0.82);
+	font-variant-ligatures: none;
+	-webkit-font-smoothing: antialiased;
+}
+
+.nx-scan__code-main {
+	min-width: 0;
+	padding-right: 22px;
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+}
+
+.nx-scan__code-notes {
+	min-width: 0;
+	padding-left: 22px;
+	border-left: 1px solid rgba(125, 211, 252, 0.14);
+	color: rgba(125, 211, 252, 0.42);
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+}
+
+/* ---------- Visual preview side (right of beam) ---------- */
+
+.nx-scan__face {
+	position: absolute;
+	inset: 0;
+	overflow: hidden;
+	border-radius: 38px;
+	background: #07112c;
+	box-shadow:
+		inset 0 0 0 1px rgba(255, 255, 255, 0.16),
+		inset 0 0 0 2px rgba(34, 211, 238, 0.05);
+	will-change: clip-path;
+}
+
+.nx-scan__shot {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	object-position: top center;
+	-webkit-user-select: none;
+	user-select: none;
+	-webkit-user-drag: none;
+}
+
+.nx-scan__face-scrim {
+	position: absolute;
+	inset: 0;
+	background: linear-gradient(
+		180deg,
+		rgba(3, 8, 25, 0.78) 0%,
+		rgba(3, 8, 25, 0.28) 14%,
+		rgba(3, 8, 25, 0) 34%,
+		rgba(3, 8, 25, 0.12) 54%,
+		rgba(3, 8, 25, 0.72) 76%,
+		rgba(3, 8, 25, 0.97) 100%
+	);
+	pointer-events: none;
+}
+
+.nx-scan__face-bar {
+	position: absolute;
+	top: 30px;
+	right: 34px;
+	left: 34px;
+	z-index: 2;
+	display: flex;
+	align-items: center;
+	justify-content: flex-end;
+	gap: 0.8rem;
+}
+
+.nx-scan__face-brand {
+	font-family: var(--nx-font-heading);
+	font-size: 1.42rem;
+	font-weight: 700;
+	line-height: 1;
+	letter-spacing: -0.04em;
+	color: var(--nx-white);
+	text-shadow: 0 2px 18px rgba(0, 0, 0, 0.55);
+}
+
+.nx-scan__face-brand::after {
+	content: "";
+	display: inline-block;
+	width: 6px;
+	height: 6px;
+	margin-left: 5px;
+	border-radius: 50%;
+	background: var(--nx-cyan-400);
+	box-shadow: 0 0 10px rgba(34, 211, 238, 0.95);
+	vertical-align: 0.38em;
+}
+
+.nx-scan__face-index {
+	padding: 0.42rem 0.68rem;
+	border: 1px solid rgba(255, 255, 255, 0.26);
+	border-radius: 999px;
+	background: rgba(3, 8, 25, 0.55);
+	-webkit-backdrop-filter: blur(8px);
+	backdrop-filter: blur(8px);
+	font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+	font-size: 0.65rem;
+	font-weight: 500;
+	line-height: 1;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	color: rgba(240, 249, 255, 0.92);
+	white-space: nowrap;
+}
+
+.nx-scan__face-copy {
+	position: absolute;
+	right: 34px;
+	bottom: 30px;
+	left: 54%;
+	z-index: 2;
+	text-align: right;
+}
+
+.nx-scan__face-category {
+	margin: 0 0 0.55rem;
+	font-family: var(--nx-font-heading);
+	font-size: 0.69rem;
+	font-weight: 600;
+	line-height: 1.4;
+	letter-spacing: 0.15em;
+	text-transform: uppercase;
+	color: var(--nx-cyan-300);
+	text-shadow: 0 2px 14px rgba(0, 0, 0, 0.55);
+}
+
+.nx-scan__face-title {
+	margin: 0;
+	font-family: var(--nx-font-heading);
+	font-size: 2.1rem;
+	font-weight: 600;
+	line-height: 1.08;
+	letter-spacing: -0.03em;
+	color: var(--nx-white);
+	text-shadow: 0 4px 24px rgba(0, 0, 0, 0.55);
+	text-wrap: balance;
+}
+
+/* ---------- Beam canvas and meter ---------- */
+
+.nx-scan__canvas {
+	position: absolute;
+	inset: 0;
+	z-index: 2;
+	width: 100%;
+	height: 100%;
+	pointer-events: none;
+}
+
+.nx-scan__meter {
+	position: absolute;
+	top: 0;
+	left: 0;
+	z-index: 3;
+	display: flex;
+	flex-direction: column;
+	gap: 0.18rem;
+	min-width: 148px;
+	padding: 0.42rem 0.68rem;
+	border: 1px solid rgba(103, 232, 249, 0.32);
+	border-radius: 10px;
+	background: rgba(3, 9, 26, 0.78);
+	-webkit-backdrop-filter: blur(10px);
+	backdrop-filter: blur(10px);
+	box-shadow:
+		0 12px 30px -18px rgba(34, 211, 238, 0.6),
+		inset 0 1px 0 rgba(255, 255, 255, 0.08);
+	pointer-events: none;
+	transform: translateX(-50%);
+	white-space: nowrap;
+}
+
+.nx-scan__meter-label {
+	font-family: var(--nx-font-heading);
+	font-size: 0.56rem;
+	font-weight: 600;
+	line-height: 1;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+	color: var(--nx-cyan-300);
+}
+
+.nx-scan__meter-readout {
+	display: flex;
+	align-items: center;
+	gap: 0.4rem;
+	font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+	font-size: 0.78rem;
+	font-weight: 600;
+	line-height: 1.1;
+	color: #f8fafc;
+	font-variant-numeric: tabular-nums;
+}
+
+.nx-scan__meter-sep {
+	color: rgba(125, 211, 252, 0.35);
+}
+
+.nx-scan__meter [data-nx-scan-percent] {
+	color: var(--nx-cyan-300);
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 1024px) {
+	.nx-scan__face-copy {
+		left: 64%;
+	}
+}
+
+@media (max-width: 900px) {
+	.nx-scan__header {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 1.35rem;
+	}
+
+	.nx-scan__copy {
+		max-width: 40rem;
+	}
+
+	.nx-scan__code {
+		font-size: 15px;
+		line-height: 1.34;
+	}
+}
+
+@media (max-width: 720px) {
+	.nx-scan__stage {
+		margin-top: 2.35rem;
+	}
+
+	.nx-scan__code {
+		grid-template-columns: minmax(0, 1fr);
+		padding: 18px 22px;
+		font-size: 18px;
+		line-height: 1.12;
+	}
+
+	.nx-scan__code-main {
+		padding-right: 0;
+	}
+
+	.nx-scan__code-notes {
+		display: none;
+	}
+
+	.nx-scan__face-bar {
+		top: 26px;
+		right: 26px;
+		left: 26px;
+		gap: 0.5rem;
+	}
+
+	.nx-scan__face-brand {
+		font-size: 1.65rem;
+	}
+
+	.nx-scan__face-index {
+		padding: 0.42rem 0.65rem;
+		font-size: 1rem;
+	}
+
+	.nx-scan__face-copy {
+		right: 22px;
+		bottom: 24px;
+		left: 68%;
+	}
+
+	.nx-scan__face-category {
+		margin-bottom: 0.45rem;
+		font-size: 1.15rem;
+	}
+
+	.nx-scan__face-title {
+		font-size: 1.95rem;
+	}
+}
+
+@media (max-width: 720px) {
+	.nx-scan__fade {
+		-webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 14%, #000 100%);
+		mask-image: linear-gradient(90deg, transparent 0%, #000 14%, #000 100%);
+	}
+}
+
+@media (max-width: 600px) {
+	.nx-scan {
+		padding: 3.5rem 0 3.75rem;
+	}
+
+	.nx-scan__inner {
+		padding-inline: 1.125rem;
+	}
+
+	.nx-scan__eyebrow {
+		margin-bottom: 0.95rem;
+		font-size: 0.68rem;
+	}
+
+	.nx-scan__title {
+		font-size: clamp(2.1rem, 10vw, 2.85rem);
+		line-height: 1.02;
+	}
+
+	.nx-scan__desc {
+		font-size: 0.98rem;
+		line-height: 1.65;
+	}
+
+	.nx-scan__cta {
+		min-height: 2.9rem;
+		padding: 0.8rem 1.25rem;
+		font-size: 0.9rem;
+	}
+
+	.nx-scan__meter {
+		gap: 0.14rem;
+		min-width: 0;
+		padding: 0.35rem 0.55rem;
+		border-radius: 8px;
+	}
+
+	.nx-scan__meter-label {
+		font-size: 0.49rem;
+		letter-spacing: 0.1em;
+	}
+
+	.nx-scan__meter-readout {
+		gap: 0.3rem;
+		font-size: 0.69rem;
+	}
+}
+
+@media (max-width: 480px) {
+	.nx-scan__code {
+		padding: 14px 18px;
+		font-size: 21px;
+		line-height: 1.02;
+	}
+
+	.nx-scan__face-bar {
+		top: 22px;
+		right: 22px;
+		left: 22px;
+		gap: 0.45rem;
+	}
+
+	.nx-scan__face-brand {
+		font-size: 1.65rem;
+	}
+
+	.nx-scan__face-copy {
+		right: 20px;
+		bottom: 22px;
+		left: 68%;
+	}
+
+	.nx-scan__face-category {
+		margin-bottom: 0.35rem;
+		font-size: 1.15rem;
+		letter-spacing: 0.08em;
+	}
+
+	.nx-scan__face-title {
+		font-size: 1.85rem;
+		line-height: 1.04;
+	}
+
+	.nx-scan__face-index {
+		padding: 0.4rem 0.62rem;
+		font-size: 1rem;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.nx-scan__card,
+	.nx-scan__cta,
+	.nx-scan__cta svg {
+		transition: none;
+	}
+
+	.nx-scan__cta:hover,
+	.nx-scan__cta:hover svg {
+		transform: none;
+	}
+}

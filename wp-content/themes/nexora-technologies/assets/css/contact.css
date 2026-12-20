@@ -1,0 +1,134 @@
+/* ==========================================================================
+   Nexora Technologies — Contact Us CTA destination
+   ========================================================================== */
+
+.nx-contact {
+	position: relative;
+	overflow: hidden;
+	isolation: isolate;
+	padding: clamp(3.75rem, 7vw, 5.75rem) 0 clamp(4rem, 8vw, 6.5rem);
+	background:
+		radial-gradient(50% 80% at 50% 100%, rgba(37, 99, 235, 0.16) 0%, rgba(37, 99, 235, 0) 72%),
+		linear-gradient(180deg, #030819 0%, #040b1e 58%, #030819 100%);
+	color: var(--nx-white);
+}
+
+.nx-contact::before {
+	content: "";
+	position: absolute;
+	top: 0;
+	left: 50%;
+	width: min(100%, 78rem);
+	height: 1px;
+	background: linear-gradient(
+		90deg,
+		rgba(125, 211, 252, 0) 0%,
+		rgba(125, 211, 252, 0.3) 24%,
+		rgba(34, 211, 238, 0.7) 50%,
+		rgba(125, 211, 252, 0.3) 76%,
+		rgba(125, 211, 252, 0) 100%
+	);
+	transform: translateX(-50%);
+	pointer-events: none;
+}
+
+.nx-contact__inner {
+	width: 100%;
+	max-width: 48rem;
+	margin: 0 auto;
+	padding-inline: clamp(1.25rem, 5vw, 4rem);
+	text-align: center;
+}
+
+.nx-contact__eyebrow {
+	margin: 0 0 0.9rem;
+	font-family: var(--nx-font-heading);
+	font-size: 0.73rem;
+	font-weight: 700;
+	line-height: 1;
+	letter-spacing: 0.2em;
+	text-transform: uppercase;
+	color: var(--nx-cyan-300);
+}
+
+.nx-contact__title {
+	margin: 0;
+	font-family: var(--nx-font-heading);
+	font-size: clamp(2rem, 4.2vw, 3.4rem);
+	font-weight: 700;
+	line-height: 1.04;
+	letter-spacing: -0.04em;
+	color: var(--nx-white);
+	text-wrap: balance;
+}
+
+.nx-contact__desc {
+	margin: 1.1rem auto 0;
+	max-width: 35rem;
+	font-family: var(--nx-font-body);
+	font-size: clamp(0.98rem, 1.25vw, 1.06rem);
+	line-height: 1.68;
+	color: var(--nx-text-muted);
+	text-wrap: pretty;
+}
+
+.nx-contact__cta {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.65rem;
+	min-height: 3.05rem;
+	margin-top: 1.7rem;
+	padding: 0.85rem 1.45rem;
+	border-radius: 999px;
+	background-image: linear-gradient(120deg, #2563eb 0%, #1d4ed8 42%, #0ea5e9 100%);
+	background-size: 170% 100%;
+	background-position: 0% 50%;
+	color: var(--nx-white);
+	font-family: var(--nx-font-heading);
+	font-size: 0.95rem;
+	font-weight: 600;
+	line-height: 1;
+	text-decoration: none;
+	box-shadow:
+		inset 0 1px 0 rgba(255, 255, 255, 0.25),
+		inset 0 0 0 1px rgba(96, 165, 250, 0.35),
+		0 12px 32px -8px rgba(37, 99, 235, 0.65);
+	transition:
+		transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+		box-shadow 0.3s ease,
+		background-position 0.45s ease;
+}
+
+.nx-contact__cta svg {
+	width: 1.05rem;
+	height: 1.05rem;
+	flex: none;
+}
+
+.nx-contact__cta:focus-visible {
+	outline: 2px solid var(--nx-cyan-300);
+	outline-offset: 3px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+	.nx-contact__cta:hover {
+		transform: translateY(-2px);
+		background-position: 100% 50%;
+		box-shadow:
+			inset 0 1px 0 rgba(255, 255, 255, 0.3),
+			inset 0 0 0 1px rgba(125, 211, 252, 0.5),
+			0 18px 40px -10px rgba(56, 130, 246, 0.8),
+			0 0 28px rgba(34, 211, 238, 0.35);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.nx-contact__cta {
+		transition: none;
+	}
+
+	.nx-contact__cta:hover {
+		transform: none;
+	}
+}

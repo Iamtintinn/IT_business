@@ -18,7 +18,7 @@ if ( 0 === $service_total ) {
 $left_index  = ( $service_total - 1 ) % $service_total;
 $right_index = 1 % $service_total;
 ?>
-<section class="nx-services" aria-labelledby="nx-services-title">
+<section class="nx-services" id="services" aria-labelledby="nx-services-title">
 	<div class="nx-services__inner">
 		<header class="nx-services__header">
 			<p class="nx-services__eyebrow"><?php echo esc_html( $services['eyebrow'] ); ?></p>
@@ -44,24 +44,35 @@ $right_index = 1 % $service_total;
 								$position = 'is-right';
 							}
 
-							$image_src    = nexora_service_image_url( $service['image'], 1200 );
-							$image_srcset = implode(
-								', ',
-								array(
-									nexora_service_image_url( $service['image'], 800 ) . ' 800w',
-									$image_src . ' 1200w',
-									nexora_service_image_url( $service['image'], 1600 ) . ' 1600w',
-								)
-							);
-							$image_alt    = isset( $service['image_alt'] ) ? $service['image_alt'] : $service['title'];
+							$local_image = nexora_service_local_image( $service['image'] );
+
+							if ( '' !== $local_image ) {
+								$image_src    = $local_image;
+								$image_srcset = '';
+							} else {
+								$fallback     = isset( $service['image_fallback'] ) ? $service['image_fallback'] : '';
+								$image_src    = nexora_service_image_url( $fallback, 1200 );
+								$image_srcset = implode(
+									', ',
+									array(
+										nexora_service_image_url( $fallback, 800 ) . ' 800w',
+										$image_src . ' 1200w',
+										nexora_service_image_url( $fallback, 1600 ) . ' 1600w',
+									)
+								);
+							}
+
+							$image_alt = isset( $service['image_alt'] ) ? $service['image_alt'] : $service['title'];
 							?>
 							<img
 								class="nx-services__image <?php echo esc_attr( $position ); ?>"
 								data-nx-service-image
 								data-index="<?php echo esc_attr( (string) $index ); ?>"
 								src="<?php echo esc_url( $image_src ); ?>"
+								<?php if ( '' !== $image_srcset ) : ?>
 								srcset="<?php echo esc_attr( $image_srcset ); ?>"
 								sizes="(max-width: 600px) 92vw, (max-width: 960px) 84vw, 48vw"
+								<?php endif; ?>
 								alt="<?php echo esc_attr( $image_alt ); ?>"
 								width="1200"
 								height="900"

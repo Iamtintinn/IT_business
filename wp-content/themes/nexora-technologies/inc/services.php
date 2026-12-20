@@ -25,28 +25,32 @@ function nexora_services_defaults() {
 					'number'    => '01',
 					'title'     => __( 'Web Development', 'nexora-technologies' ),
 					'text'      => __( 'Building responsive, modern, and user-friendly websites tailored to business needs.', 'nexora-technologies' ),
-					'image'     => 'https://images.unsplash.com/photo-1547658719-da2b51169166',
+					'image'          => 'web-development',
+					'image_fallback' => 'https://images.unsplash.com/photo-1547658719-da2b51169166',
 					'image_alt' => __( 'Modern desktop workspace displaying a website under development', 'nexora-technologies' ),
 				),
 				array(
 					'number'    => '02',
 					'title'     => __( 'Software Development', 'nexora-technologies' ),
 					'text'      => __( 'Developing customized software solutions that streamline operations and improve business efficiency.', 'nexora-technologies' ),
-					'image'     => 'https://images.unsplash.com/photo-1555066931-4365d14bab8c',
+					'image'          => 'software-development',
+					'image_fallback' => 'https://images.unsplash.com/photo-1555066931-4365d14bab8c',
 					'image_alt' => __( 'Software developer working with code on a computer', 'nexora-technologies' ),
 				),
 				array(
 					'number'    => '03',
 					'title'     => __( 'UI/UX Design', 'nexora-technologies' ),
 					'text'      => __( 'Creating intuitive, visually appealing, and user-centered digital experiences.', 'nexora-technologies' ),
-					'image'     => 'https://images.unsplash.com/photo-1559028012-481c04fa702d',
+					'image'          => 'ui-ux-design',
+					'image_fallback' => 'https://images.unsplash.com/photo-1559028012-481c04fa702d',
 					'image_alt' => __( 'UI/UX designer reviewing interface prototypes and wireframes', 'nexora-technologies' ),
 				),
 				array(
 					'number'    => '04',
 					'title'     => __( 'IT Consulting', 'nexora-technologies' ),
 					'text'      => __( 'Providing technology guidance and strategic solutions to help businesses achieve their digital goals.', 'nexora-technologies' ),
-					'image'     => 'https://images.unsplash.com/photo-1552664730-d307ca884978',
+					'image'          => 'it-consulting',
+					'image_fallback' => 'https://images.unsplash.com/photo-1552664730-d307ca884978',
 					'image_alt' => __( 'IT consultants discussing digital strategy in a modern office', 'nexora-technologies' ),
 				),
 			),
@@ -81,6 +85,37 @@ function nexora_highlight_services_title( $title, $highlight ) {
 	return esc_html( $before )
 		. '<span class="nx-services__highlight">' . esc_html( $highlight ) . '</span>'
 		. esc_html( $after );
+}
+
+
+/**
+ * Find an uploaded service image in the theme images directory.
+ *
+ * Looks for assets/images/services/{slug}.{ext} using webp, avif, jpg, jpeg,
+ * or png and returns its public URL, or an empty string if not found.
+ *
+ * @param string $slug Image filename without extension.
+ * @return string
+ */
+function nexora_service_local_image( $slug ) {
+	$slug = sanitize_file_name( (string) $slug );
+	$slug = preg_replace( '/\.[a-z0-9]+$/i', '', $slug );
+
+	if ( '' === $slug ) {
+		return '';
+	}
+
+	$relative_dir = '/assets/images/services/';
+
+	foreach ( array( 'webp', 'avif', 'jpg', 'jpeg', 'png' ) as $extension ) {
+		$relative_file = $relative_dir . $slug . '.' . $extension;
+
+		if ( is_file( get_template_directory() . $relative_file ) ) {
+			return get_template_directory_uri() . $relative_file;
+		}
+	}
+
+	return '';
 }
 
 /**
