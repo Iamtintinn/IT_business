@@ -12,6 +12,8 @@ require_once get_template_directory() . '/inc/particle-agent.php';
 require_once get_template_directory() . '/inc/about.php';
 require_once get_template_directory() . '/inc/services.php';
 require_once get_template_directory() . '/inc/projects.php';
+require_once get_template_directory() . '/inc/why-choose-us.php';
+require_once get_template_directory() . '/inc/our-process.php';
 require_once get_template_directory() . '/inc/customizer.php';
 
 /**
@@ -144,6 +146,31 @@ function nexora_enqueue_assets() {
 			'in_footer' => true,
 			'strategy'  => 'defer',
 		)
+	);
+
+	wp_enqueue_script(
+		'nexora-project-gallery',
+		$theme_uri . '/assets/js/project-gallery.js',
+		array(),
+		nexora_asset_version( '/assets/js/project-gallery.js' ),
+		array(
+			'in_footer' => true,
+			'strategy'  => 'defer',
+		)
+	);
+
+	wp_enqueue_style(
+		'nexora-why-choose-us',
+		$theme_uri . '/assets/css/why-choose-us.css',
+		array( 'nexora-style', 'nexora-fonts' ),
+		nexora_asset_version( '/assets/css/why-choose-us.css' )
+	);
+
+	wp_enqueue_style(
+		'nexora-our-process',
+		$theme_uri . '/assets/css/our-process.css',
+		array( 'nexora-style', 'nexora-fonts' ),
+		nexora_asset_version( '/assets/css/our-process.css' )
 	);
 
 	wp_enqueue_style(

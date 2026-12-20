@@ -36,6 +36,13 @@ function nexora_projects_defaults() {
 					),
 					'technologies' => array( 'PHP', 'MySQL', 'JavaScript', 'Leaflet', 'TomTom', 'ArcGIS', 'Gemini AI' ),
 					'images'       => array( 'road-and-transpo' ),
+					'screenshots'  => array(
+						'road-and-transpo',
+						'road-and-transpo-2',
+						'road-and-transpo-3',
+						'road-and-transpo-4',
+						'road-and-transpo-5',
+					),
 				),
 				array(
 					'slug'         => 'brew-bean-coffee-shop',
@@ -51,6 +58,13 @@ function nexora_projects_defaults() {
 					),
 					'technologies' => array( 'PHP', 'MySQL', 'JavaScript', 'HTML', 'CSS' ),
 					'images'       => array( 'coffee-shop' ),
+					'screenshots'  => array(
+						'coffee-shop',
+						'coffee-shop-2',
+						'coffee-shop-3',
+						'coffee-shop-4',
+						'coffee-shop-5',
+					),
 				),
 				array(
 					'slug'         => 'onegov-ph',
@@ -65,6 +79,12 @@ function nexora_projects_defaults() {
 					),
 					'technologies' => array( 'Python', 'Flask', 'TiDB', 'MySQL', 'Leaflet', 'Gemini AI' ),
 					'images'       => array( 'one-gov' ),
+					'screenshots'  => array(
+						'one-gov',
+						'one-gov-2',
+						'one-gov-3',
+						'one-gov-4',
+					),
 				),
 			),
 		)

@@ -1,0 +1,228 @@
+/* ==========================================================================
+   Nexora Technologies — Why Choose Nexora
+   ========================================================================== */
+
+.nx-why {
+	position: relative;
+	overflow: hidden;
+	isolation: isolate;
+	padding: clamp(4.5rem, 9vw, 7.5rem) 0 clamp(4.25rem, 8vw, 6.5rem);
+	background:
+		radial-gradient(50% 42% at 50% 0%, rgba(34, 211, 238, 0.09) 0%, rgba(34, 211, 238, 0) 72%),
+		radial-gradient(42% 46% at 88% 78%, rgba(37, 99, 235, 0.12) 0%, rgba(37, 99, 235, 0) 72%),
+		linear-gradient(180deg, var(--nx-navy-950) 0%, #040b1e 52%, var(--nx-navy-950) 100%);
+	color: var(--nx-white);
+}
+
+.nx-why::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	background-image:
+		linear-gradient(rgba(125, 211, 252, 0.04) 1px, transparent 1px),
+		linear-gradient(90deg, rgba(125, 211, 252, 0.04) 1px, transparent 1px);
+	background-size: 72px 72px;
+	-webkit-mask-image: radial-gradient(ellipse 68% 68% at 50% 40%, #000 0%, transparent 76%);
+	mask-image: radial-gradient(ellipse 68% 68% at 50% 40%, #000 0%, transparent 76%);
+	pointer-events: none;
+}
+
+.nx-why::after {
+	content: "";
+	position: absolute;
+	top: 0;
+	left: 50%;
+	width: min(100%, 78rem);
+	height: 1px;
+	background: linear-gradient(
+		90deg,
+		rgba(125, 211, 252, 0) 0%,
+		rgba(125, 211, 252, 0.35) 22%,
+		rgba(34, 211, 238, 0.8) 50%,
+		rgba(125, 211, 252, 0.35) 78%,
+		rgba(125, 211, 252, 0) 100%
+	);
+	box-shadow: 0 0 28px rgba(34, 211, 238, 0.22);
+	transform: translateX(-50%);
+	pointer-events: none;
+}
+
+.nx-why__inner {
+	width: 100%;
+	max-width: 78rem;
+	margin: 0 auto;
+	padding-inline: clamp(1.25rem, 5vw, 4rem);
+}
+
+/* ---------- Header ---------- */
+
+.nx-why__header {
+	display: grid;
+	grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.7fr);
+	align-items: end;
+	gap: clamp(1.75rem, 5vw, 4.5rem);
+}
+
+.nx-why__eyebrow {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.7rem;
+	margin: 0 0 1.1rem;
+	font-family: var(--nx-font-heading);
+	font-size: 0.73rem;
+	font-weight: 700;
+	line-height: 1;
+	letter-spacing: 0.2em;
+	text-transform: uppercase;
+	color: var(--nx-cyan-300);
+}
+
+.nx-why__eyebrow::before {
+	content: "";
+	width: 1.9rem;
+	height: 1px;
+	background: var(--nx-cyan-400);
+	box-shadow: 0 0 12px rgba(34, 211, 238, 0.75);
+}
+
+.nx-why__title {
+	margin: 0;
+	max-width: 37rem;
+	font-family: var(--nx-font-heading);
+	font-size: clamp(2.2rem, 4.7vw, 3.8rem);
+	font-weight: 700;
+	line-height: 1.01;
+	letter-spacing: -0.045em;
+	color: var(--nx-white);
+	text-wrap: balance;
+}
+
+.nx-why__title-main {
+	color: var(--nx-white);
+}
+
+.nx-why__highlight {
+	padding-right: 0.06em;
+	background-image: linear-gradient(100deg, #a5d8ff 0%, #4cc3ff 44%, #22d3ee 100%);
+	-webkit-background-clip: text;
+	background-clip: text;
+	color: transparent;
+	-webkit-text-fill-color: transparent;
+	filter: drop-shadow(0 6px 26px rgba(56, 189, 248, 0.22));
+}
+
+.nx-why__description {
+	margin: 0 0 0.35rem;
+	max-width: 31rem;
+	font-family: var(--nx-font-body);
+	font-size: clamp(1rem, 1.25vw, 1.1rem);
+	line-height: 1.7;
+	color: var(--nx-text-muted);
+	text-wrap: pretty;
+}
+
+/* ---------- Feature list ---------- */
+
+.nx-why__grid {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	column-gap: clamp(2.5rem, 5.5vw, 5.5rem);
+	row-gap: clamp(2.75rem, 5vw, 4rem);
+	align-items: start;
+	margin-top: clamp(3rem, 6vw, 5rem);
+}
+
+.nx-why__item {
+	min-width: 0;
+}
+
+.nx-why__item-index {
+	display: block;
+	margin-bottom: 0.95rem;
+	font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+	font-size: 0.72rem;
+	font-weight: 600;
+	line-height: 1;
+	letter-spacing: 0.16em;
+	color: var(--nx-cyan-300);
+}
+
+.nx-why__item-title {
+	margin: 0 0 0.65rem;
+	font-family: var(--nx-font-heading);
+	font-size: clamp(1.1rem, 1.3vw, 1.26rem);
+	font-weight: 600;
+	line-height: 1.25;
+	letter-spacing: -0.015em;
+	color: var(--nx-white);
+	text-wrap: balance;
+}
+
+.nx-why__item-text {
+	margin: 0;
+	max-width: 22rem;
+	font-family: var(--nx-font-body);
+	font-size: 0.95rem;
+	line-height: 1.72;
+	color: var(--nx-text-muted);
+	text-wrap: pretty;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 1100px) {
+	.nx-why__grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		column-gap: clamp(2.5rem, 6vw, 4.5rem);
+		row-gap: 3.25rem;
+	}
+}
+
+@media (max-width: 900px) {
+	.nx-why__header {
+		grid-template-columns: 1fr;
+		gap: 1.35rem;
+	}
+
+	.nx-why__description {
+		max-width: 40rem;
+		margin: 0;
+	}
+}
+
+@media (max-width: 600px) {
+	.nx-why {
+		padding: 3.5rem 0 4rem;
+	}
+
+	.nx-why__inner {
+		padding-inline: 1.125rem;
+	}
+
+	.nx-why__title {
+		font-size: clamp(2.15rem, 10vw, 2.9rem);
+	}
+
+	.nx-why__description {
+		font-size: 0.98rem;
+	}
+
+	.nx-why__grid {
+		grid-template-columns: 1fr;
+		row-gap: 2.75rem;
+		margin-top: 2.75rem;
+	}
+
+	.nx-why__item-index {
+		margin-bottom: 0.75rem;
+	}
+
+	.nx-why__item-title {
+		font-size: 1.15rem;
+	}
+
+	.nx-why__item-text {
+		max-width: 30rem;
+	}
+}

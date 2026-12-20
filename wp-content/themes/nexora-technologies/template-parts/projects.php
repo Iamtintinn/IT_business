@@ -148,4 +148,89 @@ $cta_url       = isset( $projects_data['cta_url'] ) ? $projects_data['cta_url'] 
 			</span>
 		</div>
 	</div>
+
+	<div class="nx-project-gallery" data-nx-project-gallery aria-labelledby="nx-gallery-title">
+		<div class="nx-project-gallery__head">
+			<p id="nx-gallery-title" class="nx-project-gallery__eyebrow"><?php esc_html_e( 'Project Screenshots', 'nexora-technologies' ); ?></p>
+			<p class="nx-project-gallery__hint"><?php esc_html_e( 'Select a project title to view its screenshots.', 'nexora-technologies' ); ?></p>
+		</div>
+
+		<div class="nx-project-gallery__buttons">
+			<?php foreach ( $project_items as $project_index => $project ) : ?>
+				<?php
+				$project_slug    = isset( $project['slug'] ) ? (string) $project['slug'] : '';
+				$project_name    = isset( $project['name'] ) ? (string) $project['name'] : '';
+				$project_shots   = isset( $project['screenshots'] ) && is_array( $project['screenshots'] ) ? array_values( $project['screenshots'] ) : array();
+				$gallery_key     = '' !== $project_slug ? sanitize_title( $project_slug ) : 'project-' . (string) ( $project_index + 1 );
+				$shot_count      = count( $project_shots );
+				$tab_id          = 'nx-project-tab-' . $gallery_key;
+				$panel_id        = 'nx-project-screens-' . $gallery_key;
+				$shot_label      = sprintf(
+					/* translators: %s: number of screenshots. */
+					_n( '%s screenshot', '%s screenshots', $shot_count, 'nexora-technologies' ),
+					number_format_i18n( $shot_count )
+				);
+				?>
+				<button
+					type="button"
+					id="<?php echo esc_attr( $tab_id ); ?>"
+					class="nx-project-gallery__tab"
+					data-nx-gallery-tab="<?php echo esc_attr( $gallery_key ); ?>"
+					aria-expanded="false"
+					aria-controls="<?php echo esc_attr( $panel_id ); ?>"
+				>
+					<span class="nx-project-gallery__tab-title"><?php echo esc_html( $project_name ); ?></span>
+					<span class="nx-project-gallery__tab-meta" aria-hidden="true">
+						<span class="nx-project-gallery__count"><?php echo esc_html( $shot_label ); ?></span>
+						<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+							<path d="m6 9 6 6 6-6"></path>
+						</svg>
+					</span>
+				</button>
+			<?php endforeach; ?>
+		</div>
+
+		<?php foreach ( $project_items as $project_index => $project ) : ?>
+			<?php
+			$project_slug  = isset( $project['slug'] ) ? (string) $project['slug'] : '';
+			$project_name  = isset( $project['name'] ) ? (string) $project['name'] : '';
+			$project_shots = isset( $project['screenshots'] ) && is_array( $project['screenshots'] ) ? array_values( $project['screenshots'] ) : array();
+			$gallery_key   = '' !== $project_slug ? sanitize_title( $project_slug ) : 'project-' . (string) ( $project_index + 1 );
+			$shot_count    = count( $project_shots );
+			$tab_id        = 'nx-project-tab-' . $gallery_key;
+			$panel_id      = 'nx-project-screens-' . $gallery_key;
+			?>
+			<div
+				id="<?php echo esc_attr( $panel_id ); ?>"
+				class="nx-project-gallery__panel"
+				data-nx-gallery-panel="<?php echo esc_attr( $gallery_key ); ?>"
+				role="region"
+				aria-labelledby="<?php echo esc_attr( $tab_id ); ?>"
+				hidden
+			>
+				<ol class="nx-project-gallery__shots" data-count="<?php echo esc_attr( (string) $shot_count ); ?>">
+					<?php foreach ( $project_shots as $shot_index => $shot_slug ) : ?>
+						<?php
+						$shot_url = nexora_project_image_url( (string) $shot_slug, 'full' );
+
+						if ( '' === $shot_url ) {
+							continue;
+						}
+						?>
+						<li class="nx-project-gallery__shot">
+							<figure>
+								<img
+									src="<?php echo esc_url( $shot_url ); ?>"
+									alt="<?php echo esc_attr( sprintf( /* translators: 1: project name, 2: screenshot number, 3: total screenshots. */ __( '%1$s screenshot %2$d of %3$d', 'nexora-technologies' ), $project_name, $shot_index + 1, $shot_count ) ); ?>"
+									loading="lazy"
+									decoding="async"
+								>
+								<figcaption class="nx-project-gallery__num" aria-hidden="true"><?php echo esc_html( sprintf( '%02d', $shot_index + 1 ) ); ?></figcaption>
+							</figure>
+						</li>
+					<?php endforeach; ?>
+				</ol>
+			</div>
+		<?php endforeach; ?>
+	</div>
 </section>
