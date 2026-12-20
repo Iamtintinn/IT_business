@@ -14,6 +14,7 @@ require_once get_template_directory() . '/inc/services.php';
 require_once get_template_directory() . '/inc/projects.php';
 require_once get_template_directory() . '/inc/why-choose-us.php';
 require_once get_template_directory() . '/inc/our-process.php';
+require_once get_template_directory() . '/inc/contact.php';
 require_once get_template_directory() . '/inc/customizer.php';
 
 /**
@@ -178,6 +179,17 @@ function nexora_enqueue_assets() {
 		$theme_uri . '/assets/css/contact.css',
 		array( 'nexora-style', 'nexora-fonts' ),
 		nexora_asset_version( '/assets/css/contact.css' )
+	);
+
+	wp_enqueue_script(
+		'nexora-contact',
+		$theme_uri . '/assets/js/contact.js',
+		array(),
+		nexora_asset_version( '/assets/js/contact.js' ),
+		array(
+			'in_footer' => true,
+			'strategy'  => 'defer',
+		)
 	);
 }
 add_action( 'wp_enqueue_scripts', 'nexora_enqueue_assets' );

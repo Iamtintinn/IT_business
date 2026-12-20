@@ -1,15 +1,17 @@
 /* ==========================================================================
-   Nexora Technologies — Contact Us CTA destination
+   Nexora Technologies — Contact Us
    ========================================================================== */
 
 .nx-contact {
+	--nx-contact-line: rgba(125, 211, 252, 0.18);
 	position: relative;
 	overflow: hidden;
 	isolation: isolate;
-	padding: clamp(3.75rem, 7vw, 5.75rem) 0 clamp(4rem, 8vw, 6.5rem);
+	padding: clamp(4rem, 8vw, 7rem) 0 clamp(4rem, 8vw, 6.75rem);
 	background:
-		radial-gradient(50% 80% at 50% 100%, rgba(37, 99, 235, 0.16) 0%, rgba(37, 99, 235, 0) 72%),
-		linear-gradient(180deg, #030819 0%, #040b1e 58%, #030819 100%);
+		radial-gradient(50% 46% at 50% 0%, rgba(34, 211, 238, 0.1) 0%, rgba(34, 211, 238, 0) 72%),
+		radial-gradient(38% 44% at 88% 100%, rgba(37, 99, 235, 0.16) 0%, rgba(37, 99, 235, 0) 72%),
+		linear-gradient(180deg, var(--nx-navy-950) 0%, #040b1e 52%, var(--nx-navy-950) 100%);
 	color: var(--nx-white);
 }
 
@@ -23,63 +25,282 @@
 	background: linear-gradient(
 		90deg,
 		rgba(125, 211, 252, 0) 0%,
-		rgba(125, 211, 252, 0.3) 24%,
-		rgba(34, 211, 238, 0.7) 50%,
-		rgba(125, 211, 252, 0.3) 76%,
+		rgba(125, 211, 252, 0.35) 22%,
+		rgba(34, 211, 238, 0.8) 50%,
+		rgba(125, 211, 252, 0.35) 78%,
 		rgba(125, 211, 252, 0) 100%
 	);
+	box-shadow: 0 0 28px rgba(34, 211, 238, 0.22);
 	transform: translateX(-50%);
+	pointer-events: none;
+}
+
+.nx-contact::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	background-image:
+		linear-gradient(rgba(125, 211, 252, 0.035) 1px, transparent 1px),
+		linear-gradient(90deg, rgba(125, 211, 252, 0.035) 1px, transparent 1px);
+	background-size: 72px 72px;
+	-webkit-mask-image: radial-gradient(ellipse 70% 70% at 50% 46%, #000 0%, transparent 78%);
+	mask-image: radial-gradient(ellipse 70% 70% at 50% 46%, #000 0%, transparent 78%);
 	pointer-events: none;
 }
 
 .nx-contact__inner {
 	width: 100%;
-	max-width: 48rem;
+	max-width: 78rem;
 	margin: 0 auto;
 	padding-inline: clamp(1.25rem, 5vw, 4rem);
-	text-align: center;
+}
+
+/* ---------- Header ---------- */
+
+.nx-contact__header {
+	display: grid;
+	grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.62fr);
+	align-items: end;
+	gap: clamp(1.5rem, 4vw, 3.5rem);
 }
 
 .nx-contact__eyebrow {
-	margin: 0 0 0.9rem;
+	display: inline-flex;
+	align-items: center;
+	gap: 0.55rem;
+	margin: 0 0 1.05rem;
+	padding: 0.42rem 0.78rem;
+	border: 1px solid rgba(125, 211, 252, 0.22);
+	border-radius: 999px;
+	background: rgba(8, 22, 58, 0.78);
+	color: var(--nx-cyan-300);
 	font-family: var(--nx-font-heading);
-	font-size: 0.73rem;
+	font-size: 0.68rem;
 	font-weight: 700;
 	line-height: 1;
-	letter-spacing: 0.2em;
+	letter-spacing: 0.16em;
 	text-transform: uppercase;
-	color: var(--nx-cyan-300);
+	box-shadow:
+		inset 0 1px 0 rgba(255, 255, 255, 0.06),
+		0 8px 18px -12px rgba(37, 99, 235, 0.6);
+}
+
+.nx-contact__eyebrow-dot {
+	width: 0.44rem;
+	height: 0.44rem;
+	flex: 0 0 auto;
+	border-radius: 50%;
+	background: var(--nx-cyan-400);
+	box-shadow:
+		0 0 0 3px rgba(34, 211, 238, 0.2),
+		0 0 12px rgba(34, 211, 238, 0.8);
 }
 
 .nx-contact__title {
 	margin: 0;
+	max-width: 48rem;
 	font-family: var(--nx-font-heading);
-	font-size: clamp(2rem, 4.2vw, 3.4rem);
+	font-size: clamp(2.3rem, 4.7vw, 3.9rem);
 	font-weight: 700;
-	line-height: 1.04;
-	letter-spacing: -0.04em;
+	line-height: 1.01;
+	letter-spacing: -0.05em;
 	color: var(--nx-white);
 	text-wrap: balance;
 }
 
-.nx-contact__desc {
-	margin: 1.1rem auto 0;
-	max-width: 35rem;
+.nx-contact__title-main,
+.nx-contact__highlight {
+	display: block;
+}
+
+.nx-contact__highlight {
+	padding-right: 0.05em;
+	background-image: linear-gradient(100deg, #a5d8ff 0%, #4cc3ff 44%, #22d3ee 100%);
+	-webkit-background-clip: text;
+	background-clip: text;
+	color: transparent;
+	-webkit-text-fill-color: transparent;
+	filter: drop-shadow(0 6px 26px rgba(56, 189, 248, 0.22));
+}
+
+.nx-contact__description {
+	justify-self: end;
+	max-width: 27rem;
+	margin: 0 0 0.3rem;
 	font-family: var(--nx-font-body);
-	font-size: clamp(0.98rem, 1.25vw, 1.06rem);
-	line-height: 1.68;
+	font-size: clamp(1rem, 1.25vw, 1.08rem);
+	line-height: 1.7;
 	color: var(--nx-text-muted);
 	text-wrap: pretty;
 }
 
-.nx-contact__cta {
+/* ---------- Layout ---------- */
+
+.nx-contact__layout {
+	display: grid;
+	grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr);
+	align-items: stretch;
+	gap: clamp(1rem, 1.8vw, 1.5rem);
+	margin-top: clamp(2.4rem, 4.5vw, 3.75rem);
+}
+
+.nx-contact__info,
+.nx-contact__form-panel {
+	position: relative;
+	overflow: hidden;
+	border: 1px solid var(--nx-contact-line);
+	border-radius: 28px;
+	background: linear-gradient(150deg, rgba(8, 22, 58, 0.82) 0%, rgba(4, 12, 34, 0.72) 100%);
+	box-shadow:
+		inset 0 1px 0 rgba(255, 255, 255, 0.07),
+		0 30px 80px -48px rgba(0, 0, 0, 0.85),
+		0 0 60px -36px rgba(37, 99, 235, 0.5);
+}
+
+.nx-contact__info {
+	display: flex;
+	flex-direction: column;
+	isolation: isolate;
+	padding: clamp(1.5rem, 2.5vw, 2.1rem);
+}
+
+.nx-contact__info::before {
+	content: "";
+	position: absolute;
+	z-index: 0;
+	right: -5.5rem;
+	bottom: -6rem;
+	width: 17rem;
+	height: 17rem;
+	border: 1px solid rgba(125, 211, 252, 0.12);
+	border-radius: 50%;
+	background: radial-gradient(circle at 35% 30%, rgba(34, 211, 238, 0.14) 0%, rgba(34, 211, 238, 0) 68%);
+	pointer-events: none;
+}
+
+.nx-contact__info::after {
+	content: "";
+	position: absolute;
+	z-index: 0;
+	right: 0;
+	bottom: 0;
+	width: 58%;
+	height: 52%;
+	background-image: radial-gradient(rgba(125, 211, 252, 0.2) 1px, transparent 1.5px);
+	background-size: 17px 17px;
+	-webkit-mask-image: linear-gradient(135deg, transparent 30%, #000 100%);
+	mask-image: linear-gradient(135deg, transparent 30%, #000 100%);
+	opacity: 0.45;
+	pointer-events: none;
+}
+
+.nx-contact__info > * {
+	position: relative;
+	z-index: 1;
+}
+
+.nx-contact__info-title {
+	margin: 0;
+	font-family: var(--nx-font-heading);
+	font-size: clamp(1.3rem, 1.8vw, 1.55rem);
+	font-weight: 600;
+	line-height: 1.2;
+	letter-spacing: -0.025em;
+	color: var(--nx-white);
+}
+
+.nx-contact__details {
+	display: flex;
+	flex-direction: column;
+	margin: 1.35rem 0 1.5rem;
+	padding: 0;
+	list-style: none;
+}
+
+.nx-contact__detail {
+	display: flex;
+	align-items: flex-start;
+	gap: 0.9rem;
+	padding: 0.9rem 0;
+	border-bottom: 1px solid rgba(125, 211, 252, 0.12);
+}
+
+.nx-contact__detail:first-child {
+	padding-top: 0;
+}
+
+.nx-contact__detail:last-child {
+	padding-bottom: 0;
+	border-bottom: 0;
+}
+
+.nx-contact__detail-icon {
+	display: grid;
+	place-items: center;
+	flex: 0 0 auto;
+	width: 42px;
+	height: 42px;
+	border: 1px solid rgba(125, 211, 252, 0.24);
+	border-radius: 50%;
+	background: rgba(34, 211, 238, 0.1);
+	color: var(--nx-cyan-300);
+	box-shadow:
+		inset 0 1px 0 rgba(255, 255, 255, 0.08),
+		0 10px 22px -16px rgba(2, 8, 23, 0.8);
+}
+
+.nx-contact__detail-icon svg {
+	width: 19px;
+	height: 19px;
+}
+
+.nx-contact__detail-copy {
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+	gap: 0.24rem;
+}
+
+.nx-contact__detail-label {
+	font-family: var(--nx-font-heading);
+	font-size: 0.65rem;
+	font-weight: 700;
+	line-height: 1.2;
+	letter-spacing: 0.16em;
+	text-transform: uppercase;
+	color: rgba(165, 216, 255, 0.7);
+}
+
+.nx-contact__detail-value {
+	font-family: var(--nx-font-body);
+	font-size: 0.98rem;
+	font-weight: 500;
+	line-height: 1.45;
+	color: var(--nx-white);
+	text-decoration: none;
+	overflow-wrap: anywhere;
+	transition: color 0.22s ease;
+}
+
+a.nx-contact__detail-value:hover {
+	color: var(--nx-cyan-300);
+}
+
+.nx-contact__socials {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.35rem 1rem;
+}
+
+.nx-contact__submit {
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
 	gap: 0.65rem;
 	min-height: 3.05rem;
-	margin-top: 1.7rem;
 	padding: 0.85rem 1.45rem;
+	border: 0;
 	border-radius: 999px;
 	background-image: linear-gradient(120deg, #2563eb 0%, #1d4ed8 42%, #0ea5e9 100%);
 	background-size: 170% 100%;
@@ -89,7 +310,9 @@
 	font-size: 0.95rem;
 	font-weight: 600;
 	line-height: 1;
+	letter-spacing: 0.01em;
 	text-decoration: none;
+	cursor: pointer;
 	box-shadow:
 		inset 0 1px 0 rgba(255, 255, 255, 0.25),
 		inset 0 0 0 1px rgba(96, 165, 250, 0.35),
@@ -100,19 +323,269 @@
 		background-position 0.45s ease;
 }
 
-.nx-contact__cta svg {
+.nx-contact__submit-icon {
 	width: 1.05rem;
 	height: 1.05rem;
 	flex: none;
+	transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.nx-contact__cta:focus-visible {
+.nx-contact__submit:focus-visible {
 	outline: 2px solid var(--nx-cyan-300);
 	outline-offset: 3px;
 }
 
+/* ---------- Form ---------- */
+
+.nx-contact__form-panel {
+	padding: clamp(1.35rem, 2.5vw, 2.25rem);
+}
+
+.nx-contact__form {
+	scroll-margin-top: 2rem;
+}
+
+.nx-contact__form-head {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 0.35rem 1rem;
+	margin-bottom: clamp(1.25rem, 2vw, 1.6rem);
+}
+
+.nx-contact__form-title {
+	margin: 0;
+	font-family: var(--nx-font-heading);
+	font-size: clamp(1.35rem, 1.8vw, 1.65rem);
+	font-weight: 600;
+	line-height: 1.2;
+	letter-spacing: -0.025em;
+	color: var(--nx-white);
+}
+
+.nx-contact__form-note {
+	margin: 0;
+	font-family: var(--nx-font-body);
+	font-size: 0.8rem;
+	line-height: 1.5;
+	color: rgba(214, 232, 255, 0.58);
+}
+
+.nx-contact__fields {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 1rem 1.1rem;
+}
+
+.nx-contact__field {
+	min-width: 0;
+}
+
+.nx-contact__field--full {
+	grid-column: 1 / -1;
+}
+
+.nx-contact__label {
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 0.5rem;
+	margin-bottom: 0.45rem;
+	font-family: var(--nx-font-heading);
+	font-size: 0.78rem;
+	font-weight: 600;
+	line-height: 1.3;
+	letter-spacing: 0.01em;
+	color: rgba(240, 249, 255, 0.92);
+}
+
+.nx-contact__required {
+	color: var(--nx-cyan-300);
+}
+
+.nx-contact__optional {
+	font-family: var(--nx-font-body);
+	font-size: 0.72rem;
+	font-weight: 500;
+	letter-spacing: 0;
+	color: rgba(226, 232, 240, 0.5);
+}
+
+.nx-contact__input,
+.nx-contact__select,
+.nx-contact__textarea {
+	width: 100%;
+	border: 1px solid rgba(125, 211, 252, 0.2);
+	border-radius: 12px;
+	background-color: rgba(3, 9, 26, 0.62);
+	color: var(--nx-white);
+	font-family: var(--nx-font-body);
+	font-size: 0.95rem;
+	line-height: 1.5;
+	box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.03);
+	transition:
+		border-color 0.22s ease,
+		box-shadow 0.22s ease,
+		background-color 0.22s ease;
+}
+
+.nx-contact__input,
+.nx-contact__select {
+	height: 3rem;
+	padding: 0 0.95rem;
+}
+
+.nx-contact__textarea {
+	min-height: 8.25rem;
+	padding: 0.8rem 0.95rem;
+	resize: vertical;
+}
+
+.nx-contact__input::placeholder,
+.nx-contact__textarea::placeholder {
+	color: rgba(226, 232, 240, 0.4);
+}
+
+.nx-contact__select {
+	-webkit-appearance: none;
+	appearance: none;
+	padding-right: 2.7rem;
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2367e8f9' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+	background-repeat: no-repeat;
+	background-position: right 1rem center;
+	background-size: 16px;
+	cursor: pointer;
+}
+
+.nx-contact__select option {
+	background: #061233;
+	color: var(--nx-white);
+}
+
+.nx-contact__input:hover,
+.nx-contact__select:hover,
+.nx-contact__textarea:hover {
+	border-color: rgba(125, 211, 252, 0.34);
+}
+
+.nx-contact__input:focus,
+.nx-contact__select:focus,
+.nx-contact__textarea:focus {
+	outline: none;
+	border-color: rgba(103, 232, 249, 0.72);
+	background-color: rgba(6, 18, 51, 0.82);
+	box-shadow:
+		0 0 0 3px rgba(34, 211, 238, 0.14),
+		inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.nx-contact__input[aria-invalid="true"],
+.nx-contact__select[aria-invalid="true"],
+.nx-contact__textarea[aria-invalid="true"] {
+	border-color: rgba(251, 113, 133, 0.75);
+	box-shadow: 0 0 0 3px rgba(244, 63, 94, 0.12);
+}
+
+.nx-contact__field-error {
+	margin: 0.42rem 0 0;
+	font-family: var(--nx-font-body);
+	font-size: 0.78rem;
+	line-height: 1.4;
+	color: #fecdd3;
+}
+
+.nx-contact__field-error[hidden] {
+	display: none;
+}
+
+.nx-contact__hp {
+	position: absolute !important;
+	left: -9999px !important;
+	top: auto;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+}
+
+.nx-contact__status {
+	margin: 0 0 1.1rem;
+	padding: 0.85rem 1rem;
+	border: 1px solid transparent;
+	border-radius: 12px;
+	font-family: var(--nx-font-body);
+	font-size: 0.9rem;
+	line-height: 1.5;
+}
+
+.nx-contact__status[hidden] {
+	display: none;
+}
+
+.nx-contact__status.is-success {
+	border-color: rgba(34, 211, 238, 0.35);
+	background: rgba(34, 211, 238, 0.1);
+	color: #cffafe;
+}
+
+.nx-contact__status.is-error {
+	border-color: rgba(251, 113, 133, 0.4);
+	background: rgba(244, 63, 94, 0.12);
+	color: #fecdd3;
+}
+
+.nx-contact__status.is-pending {
+	border-color: rgba(125, 211, 252, 0.28);
+	background: rgba(37, 99, 235, 0.12);
+	color: #dbeafe;
+}
+
+.nx-contact__actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 1rem;
+	margin-top: 1.3rem;
+}
+
+.nx-contact__submit {
+	min-width: 11.5rem;
+}
+
+.nx-contact__submit:disabled {
+	cursor: wait;
+	opacity: 0.72;
+	transform: none;
+}
+
+.nx-contact__spinner {
+	display: none;
+	width: 1rem;
+	height: 1rem;
+	border: 2px solid rgba(255, 255, 255, 0.35);
+	border-top-color: var(--nx-white);
+	border-radius: 50%;
+	animation: nx-contact-spin 0.7s linear infinite;
+}
+
+.nx-contact__submit.is-loading .nx-contact__spinner {
+	display: block;
+}
+
+.nx-contact__submit.is-loading .nx-contact__submit-icon {
+	display: none;
+}
+
+@keyframes nx-contact-spin {
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+/* ---------- Hover interactions ---------- */
+
 @media (hover: hover) and (pointer: fine) {
-	.nx-contact__cta:hover {
+	.nx-contact__submit:hover:not(:disabled) {
 		transform: translateY(-2px);
 		background-position: 100% 50%;
 		box-shadow:
@@ -121,14 +594,105 @@
 			0 18px 40px -10px rgba(56, 130, 246, 0.8),
 			0 0 28px rgba(34, 211, 238, 0.35);
 	}
+
+	.nx-contact__submit:hover:not(:disabled) .nx-contact__submit-icon {
+		transform: translateX(3px);
+	}
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 1024px) {
+	.nx-contact__header {
+		grid-template-columns: 1fr;
+		align-items: start;
+		gap: 1.15rem;
+	}
+
+	.nx-contact__description {
+		justify-self: start;
+		max-width: 42rem;
+		margin: 0;
+	}
+}
+
+@media (max-width: 960px) {
+	.nx-contact__layout {
+		grid-template-columns: 1fr;
+	}
+}
+
+@media (max-width: 680px) {
+	.nx-contact__fields {
+		grid-template-columns: 1fr;
+	}
+
+	.nx-contact__field--full {
+		grid-column: auto;
+	}
+
+	.nx-contact__submit {
+		width: 100%;
+	}
+}
+
+@media (max-width: 600px) {
+	.nx-contact {
+		padding: 3.5rem 0 4rem;
+	}
+
+	.nx-contact__inner {
+		padding-inline: 1.125rem;
+	}
+
+	.nx-contact__eyebrow {
+		margin-bottom: 0.9rem;
+		font-size: 0.64rem;
+	}
+
+	.nx-contact__title {
+		font-size: clamp(2.15rem, 10vw, 2.9rem);
+	}
+
+	.nx-contact__description {
+		font-size: 0.98rem;
+	}
+
+	.nx-contact__info,
+	.nx-contact__form-panel {
+		padding: 1.25rem;
+		border-radius: 22px;
+	}
+
+	.nx-contact__form-title {
+		font-size: 1.3rem;
+	}
+
+	.nx-contact__form-head {
+		margin-bottom: 1.15rem;
+	}
+
+	.nx-contact__actions {
+		margin-top: 1.1rem;
+	}
 }
 
 @media (prefers-reduced-motion: reduce) {
-	.nx-contact__cta {
+	.nx-contact__submit,
+	.nx-contact__submit-icon,
+	.nx-contact__detail-value,
+	.nx-contact__input,
+	.nx-contact__select,
+	.nx-contact__textarea {
 		transition: none;
 	}
 
-	.nx-contact__cta:hover {
+	.nx-contact__submit:hover:not(:disabled),
+	.nx-contact__submit:hover:not(:disabled) .nx-contact__submit-icon {
 		transform: none;
+	}
+
+	.nx-contact__spinner {
+		animation: none;
 	}
 }

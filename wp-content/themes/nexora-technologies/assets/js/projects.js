@@ -15,6 +15,7 @@
 	var STAGE_H = 600;
 	var CARD_TOP = 80;
 	var AUTO_SPEED = 42;
+	var MAX_SCALE = 0.84;
 	var BEAM_RATIO = 0.62;
 	var MAX_PARTICLES = 110;
 
@@ -97,7 +98,7 @@
 			var viewportHeight = window.innerHeight || 800;
 			var byWidth = (width - 32) / CARD_W;
 			var byHeight = (viewportHeight - 160) / STAGE_H;
-			var next = Math.min(1, byWidth, byHeight);
+			var next = Math.min(MAX_SCALE, byWidth, byHeight);
 
 			return {
 				width: width,
