@@ -10,6 +10,7 @@ defined( 'ABSPATH' ) || exit;
 require_once get_template_directory() . '/inc/hero.php';
 require_once get_template_directory() . '/inc/particle-agent.php';
 require_once get_template_directory() . '/inc/about.php';
+require_once get_template_directory() . '/inc/services.php';
 require_once get_template_directory() . '/inc/customizer.php';
 
 /**
@@ -106,6 +107,24 @@ function nexora_enqueue_assets() {
 		$theme_uri . '/assets/css/about.css',
 		array( 'nexora-style', 'nexora-fonts' ),
 		nexora_asset_version( '/assets/css/about.css' )
+	);
+
+	wp_enqueue_style(
+		'nexora-services',
+		$theme_uri . '/assets/css/services.css',
+		array( 'nexora-style', 'nexora-fonts' ),
+		nexora_asset_version( '/assets/css/services.css' )
+	);
+
+	wp_enqueue_script(
+		'nexora-services',
+		$theme_uri . '/assets/js/services-carousel.js',
+		array(),
+		nexora_asset_version( '/assets/js/services-carousel.js' ),
+		array(
+			'in_footer' => true,
+			'strategy'  => 'defer',
+		)
 	);
 }
 add_action( 'wp_enqueue_scripts', 'nexora_enqueue_assets' );
