@@ -63,9 +63,27 @@ function nexora_enqueue_assets() {
 
 	wp_enqueue_style(
 		'nexora-fonts',
-		'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap',
+		'https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,500;1,600;1,700&family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@500;600;700&display=swap',
 		array(),
 		null
+	);
+
+	wp_enqueue_style(
+		'nexora-site',
+		$theme_uri . '/assets/css/site.css',
+		array( 'nexora-style', 'nexora-fonts' ),
+		nexora_asset_version( '/assets/css/site.css' )
+	);
+
+	wp_enqueue_script(
+		'nexora-site',
+		$theme_uri . '/assets/js/site.js',
+		array(),
+		nexora_asset_version( '/assets/js/site.js' ),
+		array(
+			'in_footer' => true,
+			'strategy'  => 'defer',
+		)
 	);
 
 	if ( is_front_page() ) {

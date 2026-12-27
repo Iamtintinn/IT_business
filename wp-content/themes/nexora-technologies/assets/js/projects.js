@@ -65,6 +65,8 @@
 		var stageWidth = 0;
 		var stageHeight = 0;
 		var beamX = 0;
+		var beamVisualX = 0;
+		var pinnedMode = false;
 		var ready = false;
 		var entries = [];
 		var particles = [];
@@ -188,17 +190,20 @@
 
 			var active = null;
 			var top = CARD_TOP * scale;
+			var pinned = CARD_W * scale > beamX - 12;
+			var pad = pinned ? Math.max(0, (stageWidth - CARD_W * scale) / 2) : 0;
 
 			for (var i = 0; i < entries.length; i++) {
 				var entry = entries[i];
 				var pos = mod(entry.slot * PITCH + offset, totalW) - PITCH;
-				var screenX = pos * scale;
+				var mathScreenX = pos * scale;
+				var screenX = pinned ? pad : mathScreenX;
 				entry.screenX = screenX;
 
 				entry.node.style.transform =
 					'translate3d(' + screenX.toFixed(2) + 'px,' + top.toFixed(2) + 'px,0) scale(' + scale + ')';
 
-				var localRaw = (beamX - screenX) / scale;
+				var localRaw = (beamX - mathScreenX) / scale;
 				var local = clamp(localRaw, 0, CARD_W);
 
 				if (!(Math.abs(local - entry.local) < 0.05)) {
@@ -235,6 +240,31 @@
 				activeEntry = active.entry;
 			}
 
+			pinnedMode = pinned;
+
+			if (pinned) {
+				beamVisualX = pad + activeProgress * CARD_W * scale;
+
+				if (meter) {
+					meter.style.left = beamVisualX.toFixed(2) + 'px';
+				}
+
+				for (var j = 0; j < entries.length; j++) {
+					var nodeOpacity = active && entries[j].slot === active.entry.slot ? '1' : '0';
+					if (entries[j].node.style.opacity !== nodeOpacity) {
+						entries[j].node.style.opacity = nodeOpacity;
+					}
+				}
+			} else {
+				beamVisualX = beamX;
+
+				for (var k = 0; k < entries.length; k++) {
+					if (entries[k].node.style.opacity !== '') {
+						entries[k].node.style.opacity = '';
+					}
+				}
+			}
+
 			if (activeEntry) {
 				updateMeter(activeProgress, activeEntry);
 			}
@@ -248,7 +278,7 @@
 			var palettes = ['125,211,252', '34,211,238', '103,232,249', '224,242,254'];
 
 			particles.push({
-				x: beamX + (Math.random() - 0.5) * 6,
+				x: beamVisualX + (Math.random() - 0.5) * 6,
 				y: yMin + Math.random() * (yMax - yMin),
 				vx: -(24 + Math.random() * 88),
 				vy: (Math.random() - 0.5) * 34 - 6,
@@ -276,7 +306,7 @@
 			ctx.globalCompositeOperation = 'lighter';
 
 			var glowHalf = Math.max(18, 44 * scale);
-			var glow = ctx.createLinearGradient(beamX - glowHalf, 0, beamX + glowHalf, 0);
+			var glow = ctx.createLinearGradient(beamVisualX - glowHalf, 0, beamVisualX + glowHalf, 0);
 			glow.addColorStop(0, 'rgba(34, 211, 238, 0)');
 			glow.addColorStop(0.34, 'rgba(34, 211, 238, 0.07)');
 			glow.addColorStop(0.47, 'rgba(103, 232, 249, 0.34)');
@@ -285,7 +315,7 @@
 			glow.addColorStop(0.66, 'rgba(34, 211, 238, 0.07)');
 			glow.addColorStop(1, 'rgba(34, 211, 238, 0)');
 			ctx.fillStyle = glow;
-			ctx.fillRect(beamX - glowHalf, y0, glowHalf * 2, y1 - y0);
+			ctx.fillRect(beamVisualX - glowHalf, y0, glowHalf * 2, y1 - y0);
 
 			var core = ctx.createLinearGradient(0, y0, 0, y1);
 			core.addColorStop(0, 'rgba(34, 211, 238, 0)');
@@ -294,7 +324,7 @@
 			core.addColorStop(0.9, 'rgba(125, 211, 252, 0.38)');
 			core.addColorStop(1, 'rgba(34, 211, 238, 0)');
 			ctx.fillStyle = core;
-			ctx.fillRect(beamX - 1, y0, 2, y1 - y0);
+			ctx.fillRect(beamVisualX - 1, y0, 2, y1 - y0);
 
 			if (!reducedMotion) {
 				particleClock += dt * (dragging ? 72 : 34);
@@ -348,6 +378,7 @@
 			stageWidth = metrics.width;
 			scale = metrics.scale;
 			beamX = stageWidth * BEAM_RATIO;
+			beamVisualX = beamX;
 
 			stage.style.height = Math.round(STAGE_H * scale) + 'px';
 			measureCanvas();
@@ -373,7 +404,7 @@
 			if (!wasReady) {
 				var maxFaceFraction = (stageWidth - beamX - 14) / (CARD_W * scale);
 				var faceFraction = clamp(maxFaceFraction, 0.24, 0.56);
-				var initialProgress = 1 - faceFraction;
+				var initialProgress = CARD_W * scale > beamX - 12 ? 0.28 : 1 - faceFraction;
 				offset = mod(beamX / scale - initialProgress * CARD_W + PITCH, totalW);
 			} else {
 				var slot = preservedSlot % totalSlots;

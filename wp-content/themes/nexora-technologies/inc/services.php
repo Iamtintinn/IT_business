@@ -27,7 +27,8 @@ function nexora_services_defaults() {
 					'text'      => __( 'Building responsive, modern, and user-friendly websites tailored to business needs.', 'nexora-technologies' ),
 					'image'          => 'web-development',
 					'image_fallback' => 'https://images.unsplash.com/photo-1547658719-da2b51169166',
-					'image_alt' => __( 'Modern desktop workspace displaying a website under development', 'nexora-technologies' ),
+					'image_alt'      => __( 'Modern desktop workspace displaying a website under development', 'nexora-technologies' ),
+					'tags'           => array( __( 'Responsive UI', 'nexora-technologies' ), __( 'CMS Ready', 'nexora-technologies' ), __( 'Performance', 'nexora-technologies' ) ),
 				),
 				array(
 					'number'    => '02',
@@ -35,7 +36,8 @@ function nexora_services_defaults() {
 					'text'      => __( 'Developing customized software solutions that streamline operations and improve business efficiency.', 'nexora-technologies' ),
 					'image'          => 'software-development',
 					'image_fallback' => 'https://images.unsplash.com/photo-1555066931-4365d14bab8c',
-					'image_alt' => __( 'Software developer working with code on a computer', 'nexora-technologies' ),
+					'image_alt'      => __( 'Software developer working with code on a computer', 'nexora-technologies' ),
+					'tags'           => array( __( 'Custom Apps', 'nexora-technologies' ), __( 'API Integration', 'nexora-technologies' ), __( 'Automation', 'nexora-technologies' ) ),
 				),
 				array(
 					'number'    => '03',
@@ -43,7 +45,8 @@ function nexora_services_defaults() {
 					'text'      => __( 'Creating intuitive, visually appealing, and user-centered digital experiences.', 'nexora-technologies' ),
 					'image'          => 'ui-ux-design',
 					'image_fallback' => 'https://images.unsplash.com/photo-1559028012-481c04fa702d',
-					'image_alt' => __( 'UI/UX designer reviewing interface prototypes and wireframes', 'nexora-technologies' ),
+					'image_alt'      => __( 'UI/UX designer reviewing interface prototypes and wireframes', 'nexora-technologies' ),
+					'tags'           => array( __( 'User Research', 'nexora-technologies' ), __( 'Prototyping', 'nexora-technologies' ), __( 'Design Systems', 'nexora-technologies' ) ),
 				),
 				array(
 					'number'    => '04',
@@ -51,7 +54,8 @@ function nexora_services_defaults() {
 					'text'      => __( 'Providing technology guidance and strategic solutions to help businesses achieve their digital goals.', 'nexora-technologies' ),
 					'image'          => 'it-consulting',
 					'image_fallback' => 'https://images.unsplash.com/photo-1552664730-d307ca884978',
-					'image_alt' => __( 'IT consultants discussing digital strategy in a modern office', 'nexora-technologies' ),
+					'image_alt'      => __( 'IT consultants discussing digital strategy in a modern office', 'nexora-technologies' ),
+					'tags'           => array( __( 'Digital Strategy', 'nexora-technologies' ), __( 'Architecture', 'nexora-technologies' ), __( 'Roadmaps', 'nexora-technologies' ) ),
 				),
 			),
 		)

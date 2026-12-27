@@ -20,7 +20,7 @@ $right_index = 1 % $service_total;
 ?>
 <section class="nx-services" id="services" aria-labelledby="nx-services-title">
 	<div class="nx-services__inner">
-		<header class="nx-services__header">
+		<header class="nx-services__header" data-nx-reveal>
 			<p class="nx-services__eyebrow"><?php echo esc_html( $services['eyebrow'] ); ?></p>
 			<h2 id="nx-services-title" class="nx-services__title">
 				<?php echo nexora_highlight_services_title( $services['title'], $services['highlight'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped inside the helper. ?>
@@ -28,10 +28,16 @@ $right_index = 1 % $service_total;
 			<p class="nx-services__description"><?php echo esc_html( $services['description'] ); ?></p>
 		</header>
 
-		<div class="nx-services__carousel" data-nx-services data-nx-services-autoplay="true">
+		<div class="nx-services__carousel" data-nx-services data-nx-services-autoplay="true" data-nx-reveal>
 			<div class="nx-services__grid">
 				<div class="nx-services__visual">
 					<div class="nx-services__image-stage" data-nx-services-stage>
+						<span class="nx-services__visual-badge" aria-hidden="true">
+							<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+								<path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M18.4 5.6l-2.8 2.8M8.4 15.6l-2.8 2.8"></path>
+							</svg>
+							<?php esc_html_e( 'What we do', 'nexora-technologies' ); ?>
+						</span>
 						<?php foreach ( $service_items as $index => $service ) : ?>
 							<?php
 							$position = 'is-hidden';
@@ -90,6 +96,7 @@ $right_index = 1 % $service_total;
 							<?php
 							$is_active    = 0 === $index;
 							$service_num  = isset( $service['number'] ) ? $service['number'] : str_pad( (string) ( $index + 1 ), 2, '0', STR_PAD_LEFT );
+							$service_tags = isset( $service['tags'] ) && is_array( $service['tags'] ) ? $service['tags'] : array();
 							?>
 							<article
 								class="nx-services__panel<?php echo $is_active ? ' is-active' : ''; ?>"
@@ -103,6 +110,13 @@ $right_index = 1 % $service_total;
 								<span class="nx-services__number"><?php echo esc_html( $service_num ); ?></span>
 								<h3 class="nx-services__service-title"><?php echo esc_html( $service['title'] ); ?></h3>
 								<p class="nx-services__service-text"><?php echo esc_html( $service['text'] ); ?></p>
+								<?php if ( ! empty( $service_tags ) ) : ?>
+									<ul class="nx-services__tags">
+										<?php foreach ( $service_tags as $service_tag ) : ?>
+											<li class="nx-services__tag"><?php echo esc_html( $service_tag ); ?></li>
+										<?php endforeach; ?>
+									</ul>
+								<?php endif; ?>
 							</article>
 						<?php endforeach; ?>
 					</div>
@@ -123,6 +137,18 @@ $right_index = 1 % $service_total;
 						<span class="nx-services__counter" data-nx-services-counter aria-hidden="true">
 							<?php echo esc_html( sprintf( '%02d / %02d', 1, $service_total ) ); ?>
 						</span>
+
+						<div class="nx-services__dots" data-nx-services-dots>
+							<?php foreach ( $service_items as $index => $service ) : ?>
+								<button
+									type="button"
+									class="nx-services__dot<?php echo 0 === $index ? ' is-active' : ''; ?>"
+									data-nx-services-dot="<?php echo esc_attr( (string) $index ); ?>"
+									aria-label="<?php echo esc_attr( sprintf( __( 'Show service: %s', 'nexora-technologies' ), $service['title'] ) ); ?>"
+									<?php echo 0 === $index ? 'aria-current="true"' : ''; ?>
+								></button>
+							<?php endforeach; ?>
+						</div>
 					</div>
 				</div>
 			</div>

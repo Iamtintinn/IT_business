@@ -21,6 +21,8 @@
 		var prevButton = root.querySelector('[data-nx-services-prev]');
 		var nextButton = root.querySelector('[data-nx-services-next]');
 		var counter = root.querySelector('[data-nx-services-counter]');
+		var dots = Array.prototype.slice.call(root.querySelectorAll('[data-nx-services-dot]'));
+		var dotHandlers = [];
 		var total = images.length;
 
 		if (!stage || !total || panels.length !== total) {
@@ -95,6 +97,17 @@
 
 			if (counter) {
 				counter.textContent = formatNumber(activeIndex) + ' / ' + formatNumber(total - 1);
+			}
+
+			for (var k = 0; k < dots.length; k++) {
+				var isDotActive = k === activeIndex;
+				dots[k].classList.toggle('is-active', isDotActive);
+
+				if (isDotActive) {
+					dots[k].setAttribute('aria-current', 'true');
+				} else {
+					dots[k].removeAttribute('aria-current');
+				}
 			}
 
 			root.setAttribute('data-nx-services-active', String(activeIndex));
@@ -228,6 +241,18 @@
 			nextButton.addEventListener('click', onNextClick);
 		}
 
+		for (var d = 0; d < dots.length; d++) {
+			(function (dot, dotIndex) {
+				var handler = function (event) {
+					event.preventDefault();
+					goTo(dotIndex);
+				};
+
+				dot.addEventListener('click', handler);
+				dotHandlers.push({ dot: dot, handler: handler });
+			})(dots[d], d);
+		}
+
 		root.addEventListener('keydown', onKeydown);
 		root.addEventListener('mouseenter', onPointerEnter);
 		root.addEventListener('mouseleave', onPointerLeave);
@@ -280,6 +305,10 @@
 
 			if (nextButton) {
 				nextButton.removeEventListener('click', onNextClick);
+			}
+
+			for (var h = 0; h < dotHandlers.length; h++) {
+				dotHandlers[h].dot.removeEventListener('click', dotHandlers[h].handler);
 			}
 
 			root.removeEventListener('keydown', onKeydown);

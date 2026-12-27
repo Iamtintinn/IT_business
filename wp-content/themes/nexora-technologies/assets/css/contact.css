@@ -696,3 +696,242 @@ a.nx-contact__detail-value:hover {
 		animation: none;
 	}
 }
+
+/* ==========================================================================
+   Premium polish — display highlight, info CTA & panel depth
+   ========================================================================== */
+
+.nx-contact__highlight {
+	font-family: var(--nx-font-accent);
+	font-style: italic;
+	font-weight: 400;
+	font-size: 1.04em;
+	line-height: 1;
+	letter-spacing: -0.01em;
+	padding-right: 0.08em;
+	margin-top: 0.04em;
+}
+
+.nx-contact__layout {
+	position: relative;
+}
+
+.nx-contact__info,
+.nx-contact__form-panel {
+	background:
+		radial-gradient(90% 70% at 0% 0%, rgba(37, 99, 235, 0.2) 0%, rgba(37, 99, 235, 0) 62%),
+		linear-gradient(155deg, rgba(10, 25, 62, 0.86) 0%, rgba(4, 12, 34, 0.8) 100%);
+	transition:
+		border-color 0.35s ease,
+		box-shadow 0.35s ease;
+}
+
+.nx-contact__info {
+	background:
+		radial-gradient(90% 70% at 100% 0%, rgba(34, 211, 238, 0.16) 0%, rgba(34, 211, 238, 0) 60%),
+		radial-gradient(80% 70% at 0% 100%, rgba(37, 99, 235, 0.22) 0%, rgba(37, 99, 235, 0) 64%),
+		linear-gradient(155deg, rgba(10, 25, 62, 0.88) 0%, rgba(4, 12, 34, 0.84) 100%);
+}
+
+.nx-contact__form-panel::before {
+	content: "";
+	position: absolute;
+	top: 0;
+	right: 18%;
+	left: 18%;
+	height: 1px;
+	background: linear-gradient(90deg, rgba(103, 232, 249, 0), rgba(103, 232, 249, 0.75), rgba(103, 232, 249, 0));
+	pointer-events: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+	.nx-contact__info:hover,
+	.nx-contact__form-panel:hover {
+		border-color: rgba(103, 232, 249, 0.3);
+		box-shadow:
+			inset 0 1px 0 rgba(255, 255, 255, 0.08),
+			0 34px 84px -46px rgba(0, 0, 0, 0.9),
+			0 0 60px -34px rgba(34, 211, 238, 0.42);
+	}
+}
+
+.nx-contact__detail-icon {
+	border-radius: 14px;
+	background: linear-gradient(150deg, rgba(37, 99, 235, 0.4), rgba(34, 211, 238, 0.12));
+	box-shadow:
+		inset 0 1px 0 rgba(255, 255, 255, 0.14),
+		0 12px 26px -14px rgba(34, 211, 238, 0.45);
+}
+
+.nx-contact__info-cta {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.75rem 1rem;
+	margin-top: auto;
+	padding-top: 1.35rem;
+	border-top: 1px solid rgba(125, 211, 252, 0.14);
+}
+
+.nx-contact__info-cta-label {
+	font-family: var(--nx-font-heading);
+	font-size: 0.9rem;
+	font-weight: 600;
+	line-height: 1.35;
+	letter-spacing: -0.01em;
+	color: rgba(236, 246, 255, 0.88);
+}
+
+.nx-contact__info-cta-link {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.45rem;
+	min-height: 2.5rem;
+	padding: 0.6rem 0.95rem;
+	border: 1px solid rgba(125, 211, 252, 0.28);
+	border-radius: 999px;
+	background: rgba(6, 18, 51, 0.62);
+	color: var(--nx-white);
+	font-family: var(--nx-font-heading);
+	font-size: 0.82rem;
+	font-weight: 600;
+	line-height: 1;
+	text-decoration: none;
+	box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+	transition:
+		background-color 0.3s ease,
+		border-color 0.3s ease,
+		color 0.3s ease,
+		transform 0.3s var(--nx-ease, cubic-bezier(0.22, 1, 0.36, 1)),
+		box-shadow 0.3s ease;
+}
+
+.nx-contact__info-cta-link svg {
+	width: 0.95rem;
+	height: 0.95rem;
+	transition: transform 0.3s var(--nx-ease, cubic-bezier(0.22, 1, 0.36, 1));
+}
+
+.nx-contact__info-cta-link:focus-visible {
+	outline: 2px solid var(--nx-cyan-300);
+	outline-offset: 3px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+	.nx-contact__info-cta-link:hover {
+		border-color: var(--nx-cyan-400);
+		background: var(--nx-cyan-400);
+		color: var(--nx-navy-950);
+		box-shadow: 0 14px 30px -14px rgba(34, 211, 238, 0.75);
+		transform: translateY(-2px);
+	}
+
+	.nx-contact__info-cta-link:hover svg {
+		transform: translateX(3px);
+	}
+}
+
+@media (max-width: 600px) {
+	.nx-contact__info-cta {
+		margin-top: 1.35rem;
+		padding-top: 1.15rem;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.nx-contact__info,
+	.nx-contact__form-panel,
+	.nx-contact__info-cta-link,
+	.nx-contact__info-cta-link svg {
+		transition: none;
+	}
+
+	.nx-contact__info-cta-link:hover,
+	.nx-contact__info-cta-link:hover svg {
+		transform: none;
+	}
+}
+
+/* ---------- Info panel signal motif ---------- */
+
+.nx-contact__signal {
+	display: none;
+}
+
+@media (min-width: 961px) {
+	.nx-contact__signal {
+		position: relative;
+		display: grid;
+		flex: 1 1 auto;
+		place-items: center;
+		min-height: 8.5rem;
+		margin: 0.2rem 0 0.75rem;
+		pointer-events: none;
+	}
+
+	.nx-contact__signal::before {
+		content: "";
+		width: 9rem;
+		height: 9rem;
+		border-radius: 50%;
+		border: 1px solid rgba(125, 211, 252, 0.16);
+		background:
+			radial-gradient(circle at 50% 50%, rgba(34, 211, 238, 0.16) 0%, rgba(34, 211, 238, 0) 58%),
+			repeating-radial-gradient(circle at 50% 50%, rgba(125, 211, 252, 0) 0 21px, rgba(125, 211, 252, 0.11) 21px 22px);
+		box-shadow:
+			inset 0 0 36px rgba(37, 99, 235, 0.28),
+			0 0 48px -18px rgba(34, 211, 238, 0.35);
+	}
+
+	.nx-contact__signal::after {
+		content: "";
+		position: absolute;
+		top: 50%;
+		left: 50%;
+		width: 11.5rem;
+		height: 11.5rem;
+		margin: -5.75rem 0 0 -5.75rem;
+		border-radius: 50%;
+		border: 1px dashed rgba(125, 211, 252, 0.16);
+		background: radial-gradient(circle at 50% 0%, rgba(103, 232, 249, 0.95) 0 2px, rgba(103, 232, 249, 0) 3.5px);
+		animation: nx-contact-orbit 26s linear infinite;
+	}
+
+	.nx-contact__signal-core {
+		width: 0.5rem;
+		height: 0.5rem;
+		border-radius: 50%;
+		background: var(--nx-cyan-300);
+		box-shadow:
+			0 0 0 4px rgba(34, 211, 238, 0.14),
+			0 0 18px rgba(34, 211, 238, 0.9);
+		animation: nx-contact-pulse 3.2s ease-in-out infinite;
+	}
+}
+
+@keyframes nx-contact-orbit {
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+@keyframes nx-contact-pulse {
+	0%,
+	100% {
+		transform: scale(1);
+		opacity: 0.85;
+	}
+
+	50% {
+		transform: scale(1.3);
+		opacity: 1;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.nx-contact__signal::after,
+	.nx-contact__signal-core {
+		animation: none;
+	}
+}

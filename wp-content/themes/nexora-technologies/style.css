@@ -3,8 +3,8 @@ Theme Name: Nexora Technologies
 Theme URI: http://localhost/IT_business
 Author: Nexora Technologies
 Author URI: http://localhost/IT_business
-Description: Custom classic theme for Nexora Technologies. Currently provides the animated WebGL homepage hero section.
-Version: 1.0.0
+Description: Custom classic theme for Nexora Technologies. Premium digital agency homepage with layered visuals, motion and a dark navy, electric blue and cyan identity.
+Version: 1.1.0
 Requires at least: 6.3
 Tested up to: 7.2
 Requires PHP: 8.0
@@ -17,15 +17,34 @@ Tags: one-column
 :root {
 	--nx-navy-950: #030819;
 	--nx-navy-900: #061233;
+	--nx-navy-850: #07173c;
 	--nx-navy-800: #0b1f5c;
+	--nx-blue-600: #1d4ed8;
 	--nx-blue-500: #2563eb;
 	--nx-blue-400: #3b82f6;
 	--nx-cyan-400: #22d3ee;
 	--nx-cyan-300: #67e8f9;
+	--nx-ice: #a5d8ff;
 	--nx-white: #ffffff;
+	--nx-text: #e2e8f0;
 	--nx-text-muted: rgba(226, 232, 240, 0.88);
+	--nx-text-soft: rgba(203, 213, 225, 0.7);
+	--nx-border: rgba(125, 211, 252, 0.16);
+	--nx-border-strong: rgba(103, 232, 249, 0.42);
+	--nx-glass: rgba(8, 22, 58, 0.58);
+	--nx-glass-soft: rgba(125, 211, 252, 0.06);
+	--nx-gradient-text: linear-gradient(100deg, #a5d8ff 0%, #4cc3ff 42%, #22d3ee 100%);
+	--nx-gradient-primary: linear-gradient(120deg, #2563eb 0%, #1d4ed8 42%, #0ea5e9 100%);
+	--nx-gradient-hairline: linear-gradient(90deg, rgba(125, 211, 252, 0) 0%, rgba(125, 211, 252, 0.35) 22%, rgba(34, 211, 238, 0.8) 50%, rgba(125, 211, 252, 0.35) 78%, rgba(125, 211, 252, 0) 100%);
+	--nx-shadow-card: 0 30px 80px -44px rgba(2, 8, 23, 0.9), 0 0 60px -36px rgba(37, 99, 235, 0.5);
+	--nx-radius-xl: 28px;
+	--nx-radius-lg: 22px;
+	--nx-radius-md: 14px;
+	--nx-container: 78rem;
+	--nx-ease: cubic-bezier(0.22, 1, 0.36, 1);
 	--nx-font-heading: 'Space Grotesk', 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
 	--nx-font-body: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+	--nx-font-accent: 'Instrument Serif', Georgia, 'Times New Roman', serif;
 }
 
 *,
@@ -36,17 +55,25 @@ Tags: one-column
 
 html {
 	-webkit-text-size-adjust: 100%;
+	scroll-behavior: smooth;
+	scroll-padding-top: 6rem;
 }
 
 body {
 	margin: 0;
 	background-color: var(--nx-navy-950);
-	color: #e2e8f0;
+	color: var(--nx-text);
 	font-family: var(--nx-font-body);
 	font-size: 16px;
 	line-height: 1.6;
 	-webkit-font-smoothing: antialiased;
 	-moz-osx-font-smoothing: grayscale;
+	overflow-x: hidden;
+}
+
+::selection {
+	background: rgba(34, 211, 238, 0.28);
+	color: var(--nx-white);
 }
 
 img,
@@ -58,6 +85,11 @@ canvas {
 
 a {
 	color: inherit;
+}
+
+:focus-visible {
+	outline: 2px solid var(--nx-cyan-300);
+	outline-offset: 3px;
 }
 
 /* Accessibility helpers */
@@ -93,6 +125,43 @@ a {
 	text-decoration: none;
 }
 
+/* Shared typography treatments */
+.nx-grad-text {
+	background-image: var(--nx-gradient-text);
+	-webkit-background-clip: text;
+	background-clip: text;
+	color: transparent;
+	-webkit-text-fill-color: transparent;
+}
+
+/* Scroll reveal motion (only active once JS has marked the document) */
+.nx-js [data-nx-reveal] {
+	opacity: 0;
+	transform: translate3d(0, 28px, 0);
+	transition:
+		opacity 0.85s var(--nx-ease),
+		transform 0.85s var(--nx-ease);
+	transition-delay: var(--nx-reveal-delay, 0ms);
+	will-change: opacity, transform;
+}
+
+.nx-js [data-nx-reveal="left"] {
+	transform: translate3d(-26px, 0, 0);
+}
+
+.nx-js [data-nx-reveal="right"] {
+	transform: translate3d(26px, 0, 0);
+}
+
+.nx-js [data-nx-reveal="scale"] {
+	transform: translate3d(0, 18px, 0) scale(0.97);
+}
+
+.nx-js [data-nx-reveal].is-visible {
+	opacity: 1;
+	transform: translate3d(0, 0, 0) scale(1);
+}
+
 /* Minimal fallback layout for non-front pages (index.php) */
 .nx-site-wrap {
 	width: 100%;
@@ -116,4 +185,16 @@ a {
 
 .nx-entry__content a {
 	color: var(--nx-cyan-300);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto;
+	}
+
+	.nx-js [data-nx-reveal] {
+		opacity: 1;
+		transform: none;
+		transition: none;
+	}
 }

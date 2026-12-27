@@ -29,7 +29,7 @@ function nexora_sanitize_hero_headline( $value ) {
  * @return string
  */
 function nexora_sanitize_hero_align( $value ) {
-	return in_array( $value, array( 'left', 'center' ), true ) ? $value : 'center';
+	return in_array( $value, array( 'left', 'center' ), true ) ? $value : 'left';
 }
 
 /**
@@ -50,6 +50,12 @@ function nexora_customize_register( $wp_customize ) {
 	);
 
 	$fields = array(
+		'nexora_hero_eyebrow'         => array(
+			'label'    => __( 'Eyebrow label', 'nexora-technologies' ),
+			'type'     => 'text',
+			'default'  => $defaults['eyebrow'],
+			'sanitize' => 'sanitize_text_field',
+		),
 		'nexora_hero_title'           => array(
 			'label'    => __( 'Headline', 'nexora-technologies' ),
 			'type'     => 'text',
@@ -58,7 +64,7 @@ function nexora_customize_register( $wp_customize ) {
 		),
 		'nexora_hero_highlight'       => array(
 			'label'       => __( 'Highlighted words', 'nexora-technologies' ),
-			'description' => __( 'A phrase from the headline to show in gradient blue. It must match the headline text exactly. Leave empty for no highlight.', 'nexora-technologies' ),
+			'description' => __( 'Optional phrase from the headline to emphasize. It must match the headline text exactly. Leave empty for a uniform headline.', 'nexora-technologies' ),
 			'type'        => 'text',
 			'default'     => $defaults['highlight'],
 			'sanitize'    => 'sanitize_text_field',

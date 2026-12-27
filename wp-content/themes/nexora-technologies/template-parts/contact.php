@@ -30,7 +30,7 @@ if ( 'success' === $status_type ) {
 ?>
 <section class="nx-contact" id="contact" aria-labelledby="nx-contact-title">
 	<div class="nx-contact__inner">
-		<header class="nx-contact__header">
+		<header class="nx-contact__header" data-nx-reveal>
 			<div class="nx-contact__heading">
 				<p class="nx-contact__eyebrow">
 					<span class="nx-contact__eyebrow-dot" aria-hidden="true"></span>
@@ -46,7 +46,7 @@ if ( 'success' === $status_type ) {
 		</header>
 
 		<div class="nx-contact__layout">
-			<aside class="nx-contact__info" aria-labelledby="nx-contact-info-title">
+			<aside class="nx-contact__info" aria-labelledby="nx-contact-info-title" data-nx-reveal>
 				<h3 id="nx-contact-info-title" class="nx-contact__info-title"><?php esc_html_e( 'Contact Information', 'nexora-technologies' ); ?></h3>
 
 				<ul class="nx-contact__details">
@@ -101,9 +101,26 @@ if ( 'success' === $status_type ) {
 						</li>
 					<?php endif; ?>
 				</ul>
+
+				<div class="nx-contact__signal" aria-hidden="true">
+					<span class="nx-contact__signal-core"></span>
+				</div>
+
+				<?php if ( '' !== $contact_details['email'] ) : ?>
+					<div class="nx-contact__info-cta">
+						<span class="nx-contact__info-cta-label"><?php esc_html_e( 'Have a project in mind?', 'nexora-technologies' ); ?></span>
+						<a class="nx-contact__info-cta-link" href="<?php echo esc_url( 'mailto:' . $contact_details['email'] ); ?>">
+							<span><?php esc_html_e( 'Email us', 'nexora-technologies' ); ?></span>
+							<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+								<path d="M5 12h14"></path>
+								<path d="m13 6 6 6-6 6"></path>
+							</svg>
+						</a>
+					</div>
+				<?php endif; ?>
 			</aside>
 
-			<div class="nx-contact__form-panel">
+			<div class="nx-contact__form-panel" data-nx-reveal>
 				<div class="nx-contact__form-head">
 					<h3 class="nx-contact__form-title"><?php esc_html_e( 'Tell Us About Your Project', 'nexora-technologies' ); ?></h3>
 					<p class="nx-contact__form-note"><?php esc_html_e( 'Fields marked * are required.', 'nexora-technologies' ); ?></p>

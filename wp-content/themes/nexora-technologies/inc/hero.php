@@ -16,14 +16,15 @@ function nexora_hero_defaults() {
 	return apply_filters(
 		'nexora_hero_defaults',
 		array(
-			'title'           => __( 'Turning Ideas Into Digital Solutions.', 'nexora-technologies' ),
-			'highlight'       => __( 'Digital Solutions.', 'nexora-technologies' ),
-			'subtitle'        => __( 'We build innovative digital experiences and technology solutions that help businesses grow, adapt, and move forward.', 'nexora-technologies' ),
+			'eyebrow'         => '',
+			'title'           => __( 'Innovative Solutions for a Smarter Tomorrow', 'nexora-technologies' ),
+			'highlight'       => '',
+			'subtitle'        => __( 'Transform your ideas into powerful digital experiences with Nexora Technologies.', 'nexora-technologies' ),
 			'primary_label'   => __( 'Explore Our Services', 'nexora-technologies' ),
 			'primary_url'     => '#services',
-			'secondary_label' => __( 'View Our Projects', 'nexora-technologies' ),
+			'secondary_label' => '',
 			'secondary_url'   => '#projects',
-			'align'           => 'center',
+			'align'           => 'left',
 		)
 	);
 }
@@ -42,6 +43,7 @@ function nexora_get_hero_content() {
 	}
 
 	return array(
+		'eyebrow'         => get_theme_mod( 'nexora_hero_eyebrow', $defaults['eyebrow'] ),
 		'title'           => get_theme_mod( 'nexora_hero_title', $defaults['title'] ),
 		'highlight'       => get_theme_mod( 'nexora_hero_highlight', $defaults['highlight'] ),
 		'subtitle'        => get_theme_mod( 'nexora_hero_subtitle', $defaults['subtitle'] ),
@@ -80,4 +82,23 @@ function nexora_highlight_hero_title( $title, $highlight ) {
 	return esc_html( $before )
 		. '<span class="nx-hero__highlight">' . esc_html( $highlight ) . '</span>'
 		. esc_html( $after );
+}
+
+/**
+ * Render the hero headline, using the reference two-line layout for the default title.
+ *
+ * @param string $title     Full headline.
+ * @param string $highlight Phrase inside the headline to emphasize.
+ * @return string Escaped HTML.
+ */
+function nexora_render_hero_title( $title, $highlight ) {
+	$defaults = nexora_hero_defaults();
+	$title    = (string) $title;
+
+	if ( $title === $defaults['title'] && '' === trim( (string) $highlight ) ) {
+		return '<span class="nx-hero__title-line">' . esc_html__( 'Innovative Solutions', 'nexora-technologies' ) . '</span>'
+			. '<span class="nx-hero__title-line">' . esc_html__( 'for a Smarter Tomorrow', 'nexora-technologies' ) . '</span>';
+	}
+
+	return nexora_highlight_hero_title( $title, $highlight );
 }

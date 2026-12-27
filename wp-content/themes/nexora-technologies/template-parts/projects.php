@@ -19,7 +19,7 @@ $cta_url       = isset( $projects_data['cta_url'] ) ? $projects_data['cta_url'] 
 ?>
 <section class="nx-projects nx-scan" id="projects" data-nx-scan aria-labelledby="nx-projects-title">
 	<div class="nx-scan__inner">
-		<header class="nx-scan__header">
+		<header class="nx-scan__header" data-nx-reveal>
 			<div class="nx-scan__heading">
 				<p class="nx-scan__eyebrow"><?php echo esc_html( $projects_data['eyebrow'] ); ?></p>
 				<h2 id="nx-projects-title" class="nx-scan__title">
@@ -89,6 +89,16 @@ $cta_url       = isset( $projects_data['cta_url'] ) ? $projects_data['cta_url'] 
 						<div class="nx-scan__face-copy">
 							<p class="nx-scan__face-category"><?php echo esc_html( $project_category ); ?></p>
 							<p class="nx-scan__face-title"><?php echo esc_html( $project_name ); ?></p>
+							<?php if ( ! empty( $project_techs ) ) : ?>
+								<p class="nx-scan__face-techs">
+									<?php foreach ( array_slice( $project_techs, 0, 4 ) as $project_tech ) : ?>
+										<span class="nx-scan__face-tech"><?php echo esc_html( $project_tech ); ?></span>
+									<?php endforeach; ?>
+									<?php if ( count( $project_techs ) > 4 ) : ?>
+										<span class="nx-scan__face-tech nx-scan__face-tech--more"><?php echo esc_html( sprintf( '+%d', count( $project_techs ) - 4 ) ); ?></span>
+									<?php endif; ?>
+								</p>
+							<?php endif; ?>
 						</div>
 					</div>
 					<?php
@@ -149,7 +159,7 @@ $cta_url       = isset( $projects_data['cta_url'] ) ? $projects_data['cta_url'] 
 		</div>
 	</div>
 
-	<div class="nx-project-gallery" data-nx-project-gallery aria-labelledby="nx-gallery-title">
+	<div class="nx-project-gallery" data-nx-project-gallery aria-labelledby="nx-gallery-title" data-nx-reveal>
 		<div class="nx-project-gallery__head">
 			<p id="nx-gallery-title" class="nx-project-gallery__eyebrow"><?php esc_html_e( 'Project Screenshots', 'nexora-technologies' ); ?></p>
 			<p class="nx-project-gallery__hint"><?php esc_html_e( 'Select a project title to view its screenshots.', 'nexora-technologies' ); ?></p>
@@ -158,14 +168,18 @@ $cta_url       = isset( $projects_data['cta_url'] ) ? $projects_data['cta_url'] 
 		<div class="nx-project-gallery__buttons">
 			<?php foreach ( $project_items as $project_index => $project ) : ?>
 				<?php
-				$project_slug    = isset( $project['slug'] ) ? (string) $project['slug'] : '';
-				$project_name    = isset( $project['name'] ) ? (string) $project['name'] : '';
-				$project_shots   = isset( $project['screenshots'] ) && is_array( $project['screenshots'] ) ? array_values( $project['screenshots'] ) : array();
-				$gallery_key     = '' !== $project_slug ? sanitize_title( $project_slug ) : 'project-' . (string) ( $project_index + 1 );
-				$shot_count      = count( $project_shots );
-				$tab_id          = 'nx-project-tab-' . $gallery_key;
-				$panel_id        = 'nx-project-screens-' . $gallery_key;
-				$shot_label      = sprintf(
+				$project_slug     = isset( $project['slug'] ) ? (string) $project['slug'] : '';
+				$project_name     = isset( $project['name'] ) ? (string) $project['name'] : '';
+				$project_category = isset( $project['category'] ) ? (string) $project['category'] : '';
+				$project_images   = isset( $project['images'] ) && is_array( $project['images'] ) ? array_values( $project['images'] ) : array();
+				$project_shots    = isset( $project['screenshots'] ) && is_array( $project['screenshots'] ) ? array_values( $project['screenshots'] ) : array();
+				$gallery_key      = '' !== $project_slug ? sanitize_title( $project_slug ) : 'project-' . (string) ( $project_index + 1 );
+				$shot_count       = count( $project_shots );
+				$tab_id           = 'nx-project-tab-' . $gallery_key;
+				$panel_id         = 'nx-project-screens-' . $gallery_key;
+				$preview_slug     = ! empty( $project_images ) ? $project_images[0] : ( ! empty( $project_shots ) ? $project_shots[0] : '' );
+				$preview_url      = nexora_project_image_url( $preview_slug, 'full' );
+				$shot_label       = sprintf(
 					/* translators: %s: number of screenshots. */
 					_n( '%s screenshot', '%s screenshots', $shot_count, 'nexora-technologies' ),
 					number_format_i18n( $shot_count )
@@ -179,12 +193,23 @@ $cta_url       = isset( $projects_data['cta_url'] ) ? $projects_data['cta_url'] 
 					aria-expanded="false"
 					aria-controls="<?php echo esc_attr( $panel_id ); ?>"
 				>
-					<span class="nx-project-gallery__tab-title"><?php echo esc_html( $project_name ); ?></span>
-					<span class="nx-project-gallery__tab-meta" aria-hidden="true">
+					<span class="nx-project-gallery__thumb" aria-hidden="true">
+						<?php if ( '' !== $preview_url ) : ?>
+							<img src="<?php echo esc_url( $preview_url ); ?>" alt="" loading="lazy" decoding="async">
+						<?php endif; ?>
 						<span class="nx-project-gallery__count"><?php echo esc_html( $shot_label ); ?></span>
-						<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false">
-							<path d="m6 9 6 6 6-6"></path>
-						</svg>
+					</span>
+					<span class="nx-project-gallery__tab-body">
+						<span class="nx-project-gallery__tab-cat"><?php echo esc_html( $project_category ); ?></span>
+						<span class="nx-project-gallery__tab-title"><?php echo esc_html( $project_name ); ?></span>
+						<span class="nx-project-gallery__tab-meta" aria-hidden="true">
+							<span class="nx-project-gallery__tab-action"><?php esc_html_e( 'View screenshots', 'nexora-technologies' ); ?></span>
+							<span class="nx-project-gallery__tab-icon">
+								<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+									<path d="m6 9 6 6 6-6"></path>
+								</svg>
+							</span>
+						</span>
 					</span>
 				</button>
 			<?php endforeach; ?>
