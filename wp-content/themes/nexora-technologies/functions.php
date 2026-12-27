@@ -199,6 +199,15 @@ function nexora_enqueue_assets() {
 		nexora_asset_version( '/assets/css/contact.css' )
 	);
 
+	if ( is_front_page() ) {
+		wp_enqueue_style(
+			'nexora-home-below',
+			$theme_uri . '/assets/css/home-below.css',
+			array( 'nexora-contact', 'nexora-site' ),
+			nexora_asset_version( '/assets/css/home-below.css' )
+		);
+	}
+
 	wp_enqueue_script(
 		'nexora-contact',
 		$theme_uri . '/assets/js/contact.js',

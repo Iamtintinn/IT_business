@@ -12,7 +12,9 @@
 	min-height: 100svh;
 	overflow: hidden;
 	isolation: isolate;
-	background: #769cd8;
+	background:
+		radial-gradient(ellipse 78% 64% at 48% 26%, #d6def7 0%, #c9d7f3 40%, rgba(201, 215, 243, 0) 74%),
+		linear-gradient(90deg, #b0c4ea 0%, #c5d5f2 48%, #b6caee 100%);
 	color: var(--nx-hero-ink);
 }
 
@@ -22,7 +24,9 @@
 	z-index: 0;
 	overflow: hidden;
 	pointer-events: none;
-	background: #769cd8;
+	background:
+		radial-gradient(ellipse 78% 64% at 48% 26%, #d6def7 0%, #c9d7f3 40%, rgba(201, 215, 243, 0) 74%),
+		linear-gradient(90deg, #b0c4ea 0%, #c5d5f2 48%, #b6caee 100%);
 }
 
 .nx-hero__glow,

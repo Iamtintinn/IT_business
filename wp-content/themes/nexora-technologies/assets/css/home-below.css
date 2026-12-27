@@ -1,0 +1,379 @@
+/* ==========================================================================
+   Homepage sections below the hero
+   ========================================================================== */
+
+body.home {
+	--nx-below: #f4f8fc;
+	--nx-below-ink: #12203a;
+	--nx-below-muted: #243552;
+	--nx-below-soft: #2c3d58;
+	--nx-below-card: #ffffff;
+	--nx-below-line: rgba(18, 32, 58, 0.08);
+	--nx-below-blue: #1d4ed8;
+	background-color: var(--nx-below);
+	color: var(--nx-below-ink);
+}
+
+body.home .nx-about,
+body.home .nx-services,
+body.home .nx-scan,
+body.home .nx-why,
+body.home #our-process,
+body.home .nx-contact,
+body.home .nx-footer {
+	background: var(--nx-below);
+	color: var(--nx-below-ink);
+}
+
+body.home .nx-about::before,
+body.home .nx-services::before,
+body.home .nx-scan::before,
+body.home .nx-why::before,
+body.home #our-process::before,
+body.home .nx-contact::before {
+	background-image:
+		linear-gradient(rgba(37, 99, 235, 0.05) 1px, transparent 1px),
+		linear-gradient(90deg, rgba(37, 99, 235, 0.05) 1px, transparent 1px);
+}
+
+body.home .nx-about::after,
+body.home .nx-services::after,
+body.home .nx-scan::after,
+body.home .nx-why::after,
+body.home #our-process::after,
+body.home .nx-contact::after,
+body.home .nx-footer::before {
+	background: linear-gradient(90deg, rgba(37, 99, 235, 0), rgba(37, 99, 235, 0.18), rgba(37, 99, 235, 0));
+	box-shadow: none;
+}
+
+body.home .nx-about__eyebrow,
+body.home .nx-services__eyebrow,
+body.home .nx-scan__eyebrow,
+body.home .nx-why__eyebrow,
+body.home .nx-contact__eyebrow,
+body.home .nx-project-gallery__eyebrow,
+body.home #our-process .nx-process__eyebrow {
+	color: var(--nx-below-blue);
+}
+
+body.home .nx-about__eyebrow::before,
+body.home .nx-services__eyebrow::before,
+body.home .nx-services__eyebrow::after,
+body.home .nx-scan__eyebrow::before,
+body.home .nx-why__eyebrow::before,
+body.home .nx-contact__eyebrow-dot,
+body.home .nx-project-gallery__eyebrow::before {
+	background: var(--nx-below-blue);
+	box-shadow: none;
+}
+
+body.home .nx-about__title,
+body.home .nx-services__title,
+body.home .nx-scan__title-main,
+body.home .nx-why__title,
+body.home .nx-why__title-main,
+body.home #our-process .nx-process__title,
+body.home .nx-contact__title,
+body.home .nx-contact__title-main {
+	color: var(--nx-below-ink);
+}
+
+body.home .nx-about__highlight,
+body.home .nx-services__highlight,
+body.home .nx-scan__title-italic,
+body.home .nx-why__highlight,
+body.home #our-process .nx-process__highlight,
+body.home .nx-contact__highlight {
+	background-image: none;
+	color: var(--nx-below-blue);
+	-webkit-text-fill-color: var(--nx-below-blue);
+	filter: none;
+}
+
+body.home .nx-about__lead,
+body.home .nx-about__body,
+body.home .nx-services__description,
+body.home .nx-scan__desc,
+body.home .nx-why__description,
+body.home #our-process .nx-process__description,
+body.home .nx-contact__description,
+body.home .nx-about__card-text,
+body.home .nx-why__item-text,
+body.home #our-process .nx-process__text,
+body.home .nx-services__service-text {
+	color: var(--nx-below-muted);
+}
+
+body.home .nx-about__cta {
+	color: var(--nx-below-blue);
+}
+
+body.home .nx-about__cta:hover {
+	color: #163ea8;
+}
+
+body.home .nx-about__card,
+body.home .nx-why__item,
+body.home #our-process .nx-process__panel,
+body.home #our-process .nx-process__card-copy,
+body.home .nx-contact__info,
+body.home .nx-contact__form-panel,
+body.home .nx-project-gallery__tab,
+body.home .nx-project-gallery__panel,
+body.home .nx-about__frame {
+	border-color: var(--nx-below-line);
+	background: var(--nx-below-card);
+	box-shadow: 0 18px 40px -28px rgba(18, 32, 58, 0.35);
+	color: var(--nx-below-ink);
+}
+
+body.home .nx-about__card:hover,
+body.home .nx-why__item:hover,
+body.home #our-process .nx-process__card:hover .nx-process__card-copy {
+	border-color: rgba(29, 78, 216, 0.35);
+	background: #f7fbff;
+	box-shadow: 0 22px 44px -26px rgba(18, 32, 58, 0.4);
+}
+
+body.home .nx-about__card-title,
+body.home .nx-why__item-title,
+body.home .nx-services__service-title,
+body.home .nx-project-gallery__tab-title,
+body.home .nx-contact__info-title,
+body.home .nx-contact__form-title,
+body.home .nx-contact__detail-value {
+	color: var(--nx-below-ink);
+}
+
+body.home .nx-about__card-index,
+body.home .nx-why__item-index,
+body.home .nx-contact__detail-label,
+body.home .nx-contact__form-note,
+body.home .nx-project-gallery__tab-meta,
+body.home .nx-services__counter {
+	color: var(--nx-below-soft);
+}
+
+body.home .nx-about__card-icon,
+body.home .nx-why__icon,
+body.home .nx-contact__detail-icon {
+	border-color: rgba(29, 78, 216, 0.22);
+	background: rgba(255, 255, 255, 0.55);
+	color: var(--nx-below-blue);
+	box-shadow: none;
+}
+
+body.home #our-process {
+	--nx-bento-ink: #12203a;
+	--nx-bento-muted: #243552;
+	--nx-bento-line: rgba(18, 32, 58, 0.08);
+}
+
+body.home #our-process .nx-process__eyebrow {
+	border-color: rgba(37, 99, 235, 0.14);
+	background: #ffffff;
+	box-shadow: none;
+}
+
+body.home #our-process .nx-process__stage {
+	color: var(--nx-below-blue);
+}
+
+body.home #our-process .nx-process__node {
+	border-color: rgba(29, 78, 216, 0.35);
+	background: rgba(255, 255, 255, 0.72);
+	color: var(--nx-below-ink);
+	box-shadow: none;
+}
+
+body.home #our-process .nx-process__grid::before {
+	background: linear-gradient(90deg, rgba(29, 78, 216, 0.08), rgba(29, 78, 216, 0.55), rgba(29, 78, 216, 0.08));
+	box-shadow: none;
+}
+
+body.home .nx-services__number {
+	color: rgba(29, 78, 216, 0.16);
+	-webkit-text-stroke-color: rgba(29, 78, 216, 0.7);
+}
+
+body.home .nx-services__number::after {
+	background: linear-gradient(90deg, rgba(29, 78, 216, 0.45), rgba(29, 78, 216, 0));
+}
+
+body.home .nx-services__tag {
+	border-color: rgba(29, 78, 216, 0.18);
+	background: rgba(255, 255, 255, 0.5);
+	color: var(--nx-below-ink);
+}
+
+body.home .nx-services__arrow {
+	border-color: rgba(18, 32, 58, 0.14);
+	background: rgba(255, 255, 255, 0.62);
+	color: var(--nx-below-ink);
+}
+
+body.home .nx-services__dot::before {
+	background: rgba(18, 32, 58, 0.28);
+}
+
+body.home .nx-services__dot.is-active::before {
+	background: var(--nx-below-blue);
+	box-shadow: none;
+}
+
+body.home .nx-about__frame-top {
+	border-bottom-color: rgba(18, 32, 58, 0.08);
+	background: #ffffff;
+}
+
+body.home .nx-about__frame-label,
+body.home .nx-about__frame-foot {
+	color: var(--nx-below-muted);
+}
+
+body.home .nx-about__frame {
+	background: #ffffff;
+}
+
+body.home .nx-about__stage,
+body.home .nx-about__visual .nx-agent__stage--embedded {
+	background: #2f5f9e;
+}
+
+body.home .nx-about__frame-foot {
+	border-top-color: rgba(255, 255, 255, 0.18);
+	background: rgba(18, 48, 92, 0.55);
+	color: rgba(236, 244, 255, 0.86);
+}
+
+body.home .nx-scan__code {
+	color: #10233f;
+	background: #ffffff;
+	border-radius: 22px;
+}
+
+body.home .nx-scan__code-notes {
+	border-left-color: rgba(18, 32, 58, 0.16);
+	color: #1d3d68;
+}
+
+body.home .nx-contact__eyebrow {
+	border-color: rgba(37, 99, 235, 0.14);
+	background: #ffffff;
+	color: #1d4ed8;
+	box-shadow: none;
+}
+
+body.home .nx-contact__info-cta {
+	border-top-color: rgba(18, 32, 58, 0.12);
+}
+
+body.home .nx-contact__info-cta-label {
+	color: #12203a;
+}
+
+body.home .nx-contact__info-cta-link {
+	border-color: transparent;
+	background: #2563eb;
+	color: #ffffff;
+	box-shadow: none;
+}
+
+body.home .nx-project-gallery__tab-cat,
+body.home .nx-project-gallery__tab-action,
+body.home .nx-project-gallery__hint {
+	color: var(--nx-below-blue);
+}
+
+body.home .nx-project-gallery__tab-icon {
+	border-color: rgba(29, 78, 216, 0.22);
+	background: rgba(255, 255, 255, 0.7);
+	color: var(--nx-below-blue);
+}
+
+body.home .nx-contact {
+	--nx-contact-line: rgba(18, 32, 58, 0.08);
+}
+
+body.home .nx-contact__label {
+	color: var(--nx-below-ink);
+}
+
+body.home .nx-contact__required {
+	color: var(--nx-below-blue);
+}
+
+body.home .nx-contact__optional {
+	color: var(--nx-below-soft);
+}
+
+body.home .nx-contact__input,
+body.home .nx-contact__select,
+body.home .nx-contact__textarea {
+	border-color: rgba(18, 32, 58, 0.16);
+	background-color: #ffffff;
+	color: var(--nx-below-ink);
+}
+
+body.home .nx-contact__input::placeholder,
+body.home .nx-contact__textarea::placeholder {
+	color: rgba(36, 53, 82, 0.62);
+}
+
+body.home .nx-contact__select option {
+	background: #ffffff;
+	color: var(--nx-below-ink);
+}
+
+body.home .nx-contact__input:focus,
+body.home .nx-contact__select:focus,
+body.home .nx-contact__textarea:focus {
+	border-color: rgba(29, 78, 216, 0.55);
+	background-color: #ffffff;
+	box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.16);
+}
+
+body.home .nx-contact__info-cta-label {
+	color: var(--nx-below-ink);
+}
+
+body.home .nx-contact__info-cta-link {
+	color: #ffffff;
+}
+
+body.home .nx-footer {
+	border-top-color: rgba(18, 32, 58, 0.08);
+}
+
+body.home .nx-footer .nx-brand,
+body.home .nx-footer .nx-brand__name {
+	color: var(--nx-below-ink);
+}
+
+body.home .nx-footer .nx-brand__sub,
+body.home .nx-footer__tagline,
+body.home .nx-footer__link,
+body.home .nx-footer__bottom,
+body.home .nx-footer__top-link {
+	color: var(--nx-below-muted);
+}
+
+body.home .nx-footer__heading,
+body.home .nx-footer__badge {
+	color: var(--nx-below-blue);
+}
+
+body.home .nx-footer__badge {
+	border-color: rgba(37, 99, 235, 0.14);
+	background: #ffffff;
+}
+
+body.home .nx-footer__bottom {
+	border-top-color: rgba(18, 32, 58, 0.08);
+}
+
+body.home .nx-footer__link:hover,
+body.home .nx-footer__top-link:hover {
+	color: var(--nx-below-blue);
+}
