@@ -30,10 +30,36 @@
 }
 
 .nx-hero__glow,
-.nx-hero__grid-lines,
-.nx-hero__beam,
-.nx-hero__veil {
+.nx-hero__grid-lines {
 	display: none;
+}
+
+/* Soft atmospheric haze, cloud light and steel-blue depth over the sky. */
+.nx-hero__veil {
+	position: absolute;
+	inset: 0;
+	z-index: 2;
+	pointer-events: none;
+	background:
+		radial-gradient(ellipse 32% 30% at 100% 0%, rgba(16, 42, 88, 0.34) 0%, rgba(16, 42, 88, 0.18) 36%, rgba(16, 42, 88, 0) 70%),
+		radial-gradient(ellipse 38% 32% at 0% 0%, rgba(255, 255, 255, 0.96) 0%, rgba(255, 255, 255, 0.68) 42%, rgba(255, 255, 255, 0.22) 68%, rgba(255, 255, 255, 0) 82%),
+		radial-gradient(ellipse 50% 40% at 25% 23%, rgba(255, 255, 255, 0.78) 0%, rgba(255, 255, 255, 0.58) 42%, rgba(255, 255, 255, 0.24) 66%, rgba(255, 255, 255, 0) 82%),
+		radial-gradient(ellipse 26% 18% at 58% 10%, rgba(255, 255, 255, 0.36) 0%, rgba(255, 255, 255, 0) 72%),
+		radial-gradient(ellipse 34% 50% at 0% 100%, rgba(28, 66, 134, 0.3) 0%, rgba(28, 66, 134, 0) 70%),
+		linear-gradient(180deg, rgba(16, 42, 88, 0) 56%, rgba(16, 42, 88, 0.2) 100%);
+}
+
+.nx-hero__beam {
+	position: absolute;
+	top: -42%;
+	left: 16%;
+	z-index: 2;
+	width: 36rem;
+	height: 140%;
+	pointer-events: none;
+	background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.21) 46%, rgba(255, 255, 255, 0) 100%);
+	filter: blur(34px);
+	transform: rotate(-17deg);
 }
 
 .nx-hero__architecture {
@@ -102,7 +128,7 @@
 .nx-hero__title {
 	margin: 0;
 	font-family: var(--nx-font-body);
-	font-size: clamp(3.15rem, 5.15vw, 4.75rem);
+	font-size: clamp(2.5rem, 4vw, 3.6rem);
 	font-style: italic;
 	font-weight: 700;
 	line-height: 1.08;
@@ -128,10 +154,10 @@
 }
 
 .nx-hero__subtitle {
-	margin: 1.35rem 0 0;
-	max-width: 28rem;
+	margin: 1.2rem 0 0;
+	max-width: 25rem;
 	font-family: var(--nx-font-body);
-	font-size: clamp(1.12rem, 1.45vw, 1.3rem);
+	font-size: clamp(1rem, 1.25vw, 1.12rem);
 	font-style: normal;
 	font-weight: 500;
 	line-height: 1.45;
@@ -170,13 +196,25 @@
 }
 
 .nx-btn--primary {
-	background: #2563eb;
+	min-height: 2.9rem;
+	padding: 0.75rem 1.25rem;
+	font-size: 0.95rem;
+	background-color: #2563eb;
+	background-image: linear-gradient(135deg, #4f8df9 0%, #2563eb 48%, #1d4ed8 100%);
 	color: #ffffff;
-	box-shadow: 0 12px 24px -16px rgba(37, 99, 235, 0.8);
+	box-shadow:
+		inset 0 1px 0 rgba(255, 255, 255, 0.28),
+		0 4px 10px -4px rgba(29, 78, 216, 0.35),
+		0 16px 32px -14px rgba(37, 99, 235, 0.7);
 }
 
 .nx-btn--primary:hover {
-	background: #1d4ed8;
+	background-color: #1d4ed8;
+	background-image: linear-gradient(135deg, #3b82f6 0%, #2563eb 45%, #1e40af 100%);
+	box-shadow:
+		inset 0 1px 0 rgba(255, 255, 255, 0.3),
+		0 6px 14px -4px rgba(29, 78, 216, 0.4),
+		0 20px 38px -14px rgba(37, 99, 235, 0.82);
 	transform: translateY(-1px);
 }
 
@@ -184,6 +222,11 @@
 	width: 1.2rem;
 	height: 1.2rem;
 	transition: transform 0.25s ease;
+}
+
+.nx-btn--primary .nx-btn__icon {
+	width: 1.05rem;
+	height: 1.05rem;
 }
 
 .nx-btn--primary:hover .nx-btn__icon {
@@ -226,7 +269,7 @@
 	}
 
 	.nx-hero__title {
-		font-size: clamp(2.7rem, 4.5vw, 3.35rem);
+		font-size: clamp(2.35rem, 3.9vw, 2.95rem);
 	}
 
 	.nx-hero__building {
@@ -249,18 +292,24 @@
 	}
 
 	.nx-hero__title {
-		font-size: clamp(2.35rem, 8vw, 3.3rem);
+		font-size: clamp(2.1rem, 7.2vw, 2.85rem);
 	}
 
 	.nx-hero__subtitle {
-		max-width: 22.5rem;
-		font-size: 1.02rem;
+		max-width: 21rem;
+		font-size: 0.98rem;
 	}
 
 	.nx-btn {
 		min-height: 2.85rem;
 		padding: 0.78rem 1.25rem;
 		font-size: 0.92rem;
+	}
+
+	.nx-btn--primary {
+		min-height: 2.65rem;
+		padding: 0.68rem 1.1rem;
+		font-size: 0.88rem;
 	}
 
 	.nx-btn__icon {
@@ -286,14 +335,14 @@
 	}
 
 	.nx-hero__title {
-		max-width: 16.5rem;
-		font-size: clamp(2.05rem, 9.2vw, 2.45rem);
+		max-width: 15.5rem;
+		font-size: clamp(1.9rem, 8.4vw, 2.25rem);
 		line-height: 1.1;
 	}
 
 	.nx-hero__subtitle {
-		max-width: 15.5rem;
-		font-size: 0.98rem;
+		max-width: 15rem;
+		font-size: 0.94rem;
 	}
 
 	.nx-hero__actions {
@@ -304,6 +353,12 @@
 		min-height: 2.75rem;
 		padding: 0.78rem 1.25rem;
 		font-size: 0.92rem;
+	}
+
+	.nx-btn--primary {
+		min-height: 2.55rem;
+		padding: 0.62rem 1rem;
+		font-size: 0.86rem;
 	}
 }
 

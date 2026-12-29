@@ -783,16 +783,20 @@ body:not(.home) .site-main {
 	min-height: 2.35rem;
 	padding: 0.62rem 1.15rem;
 	border-radius: 8px;
-	background: #2563eb;
-	background-image: none;
+	background-color: #2563eb;
+	background-image: linear-gradient(135deg, #4f8df9 0%, #2563eb 50%, #1d4ed8 100%);
 	color: #ffffff;
 	font-family: var(--nx-font-body);
 	font-size: 0.86rem;
 	font-weight: 600;
-	box-shadow: none;
+	box-shadow:
+		inset 0 1px 0 rgba(255, 255, 255, 0.24),
+		0 4px 12px -4px rgba(29, 78, 216, 0.35),
+		0 12px 24px -10px rgba(37, 99, 235, 0.65);
 	transition:
 		background-color 0.2s ease,
-		transform 0.2s ease;
+		transform 0.2s ease,
+		box-shadow 0.2s ease;
 }
 
 .nx-header--light .nx-header__cta svg {
@@ -801,9 +805,12 @@ body:not(.home) .site-main {
 
 .nx-header--light .nx-header__cta:hover {
 	transform: none;
-	background: #1d4ed8;
-	background-image: none;
-	box-shadow: none;
+	background-color: #1d4ed8;
+	background-image: linear-gradient(135deg, #3b82f6 0%, #2563eb 45%, #1e40af 100%);
+	box-shadow:
+		inset 0 1px 0 rgba(255, 255, 255, 0.28),
+		0 6px 14px -4px rgba(29, 78, 216, 0.42),
+		0 16px 30px -10px rgba(37, 99, 235, 0.85);
 }
 
 .nx-header--light .nx-nav-toggle {
@@ -847,9 +854,11 @@ body:not(.home) .site-main {
 
 .nx-header--light .nx-mobile-nav__cta {
 	border-radius: 8px;
-	background: #2563eb;
-	background-image: none;
-	box-shadow: none;
+	background-color: #2563eb;
+	background-image: linear-gradient(135deg, #4f8df9 0%, #2563eb 50%, #1d4ed8 100%);
+	box-shadow:
+		inset 0 1px 0 rgba(255, 255, 255, 0.22),
+		0 10px 22px -10px rgba(37, 99, 235, 0.6);
 }
 
 .nx-header--light .nx-mobile-nav__meta {

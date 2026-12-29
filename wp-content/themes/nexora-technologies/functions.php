@@ -107,24 +107,6 @@ function nexora_enqueue_assets() {
 	}
 
 	wp_enqueue_style(
-		'nexora-particle-agent',
-		$theme_uri . '/assets/css/particle-agent.css',
-		array( 'nexora-style', 'nexora-fonts' ),
-		nexora_asset_version( '/assets/css/particle-agent.css' )
-	);
-
-	wp_enqueue_script(
-		'nexora-particle-agent',
-		$theme_uri . '/assets/js/particle-agent.js',
-		array(),
-		nexora_asset_version( '/assets/js/particle-agent.js' ),
-		array(
-			'in_footer' => true,
-			'strategy'  => 'defer',
-		)
-	);
-
-	wp_enqueue_style(
 		'nexora-about',
 		$theme_uri . '/assets/css/about.css',
 		array( 'nexora-style', 'nexora-fonts' ),

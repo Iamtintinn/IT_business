@@ -12,7 +12,7 @@ $about = nexora_about_defaults();
 <section class="nx-about" id="about" aria-labelledby="nx-about-title">
 	<div class="nx-about__inner">
 		<div class="nx-about__top">
-			<div class="nx-about__intro" data-nx-reveal="left">
+			<div class="nx-about__intro" data-nx-reveal="right">
 				<p class="nx-about__eyebrow"><?php echo esc_html( $about['eyebrow'] ); ?></p>
 				<h2 id="nx-about-title" class="nx-about__title">
 					<?php echo nexora_highlight_about_title( $about['title'], $about['highlight'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped inside the helper. ?>
@@ -28,34 +28,18 @@ $about = nexora_about_defaults();
 				</a>
 			</div>
 
-			<div class="nx-about__visual" data-nx-reveal="right">
-				<div class="nx-about__frame">
-					<div class="nx-about__frame-top" aria-hidden="true">
-						<span class="nx-about__frame-dots"><i></i><i></i><i></i></span>
-						<span class="nx-about__frame-label"><?php esc_html_e( 'Nexora — Intelligent Systems', 'nexora-technologies' ); ?></span>
-					</div>
-
-					<div class="nx-about__stage">
-						<?php get_template_part( 'template-parts/particle-agent', null, array( 'embedded' => true ) ); ?>
-					</div>
-
-					<div class="nx-about__frame-foot" aria-hidden="true">
-						<span><?php esc_html_e( 'Design', 'nexora-technologies' ); ?></span>
-						<i></i>
-						<span><?php esc_html_e( 'Intelligence', 'nexora-technologies' ); ?></span>
-						<i></i>
-						<span><?php esc_html_e( 'Scale', 'nexora-technologies' ); ?></span>
-					</div>
-
-					<span class="nx-about__badge nx-about__badge--one" aria-hidden="true">
-						<span class="nx-about__badge-dot"></span>
-						<?php esc_html_e( 'AI Integration', 'nexora-technologies' ); ?>
-					</span>
-					<span class="nx-about__badge nx-about__badge--two" aria-hidden="true">
-						<span class="nx-about__badge-dot"></span>
-						<?php esc_html_e( 'Modern Stack', 'nexora-technologies' ); ?>
-					</span>
-				</div>
+			<div class="nx-about__visual" data-nx-reveal="left">
+				<figure class="nx-about__frame">
+					<img
+						class="nx-about__photo"
+						src="<?php echo esc_url( get_template_directory_uri() . '/assets/images/about-team.webp?v=' . (string) filemtime( get_template_directory() . '/assets/images/about-team.webp' ) ); ?>"
+						alt="<?php esc_attr_e( 'The Nexora team collaborating around a table in the office', 'nexora-technologies' ); ?>"
+						width="1200"
+						height="800"
+						loading="lazy"
+						decoding="async"
+					>
+				</figure>
 			</div>
 		</div>
 
