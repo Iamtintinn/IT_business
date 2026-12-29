@@ -170,52 +170,41 @@
 
 .nx-about__pillars {
 	display: grid;
-	grid-template-columns: repeat(2, minmax(0, 1fr));
-	gap: clamp(0.9rem, 1.6vw, 1.15rem);
+	grid-template-columns: repeat(2, minmax(0, 32rem));
+	justify-content: center;
+	gap: clamp(1rem, 2vw, 1.75rem);
 	margin-top: clamp(2.75rem, 5vw, 4rem);
+	padding: clamp(1.5rem, 3vw, 2.75rem);
+	border-radius: 40px;
+	background:
+		radial-gradient(60% 70% at 10% 6%, rgba(255, 255, 255, 0.78) 0%, rgba(255, 255, 255, 0) 64%),
+		radial-gradient(52% 62% at 94% 96%, rgba(196, 247, 235, 0.72) 0%, rgba(196, 247, 235, 0) 68%),
+		radial-gradient(42% 52% at 52% 50%, rgba(191, 225, 255, 0.55) 0%, rgba(191, 225, 255, 0) 72%),
+		linear-gradient(135deg, #dcecff 0%, #d9f2f1 46%, #eef7ff 100%);
+	box-shadow:
+		inset 0 1px 0 rgba(255, 255, 255, 0.85),
+		0 32px 72px -42px rgba(2, 8, 23, 0.65),
+		0 0 0 1px rgba(255, 255, 255, 0.32);
 }
 
 .nx-about__card {
 	position: relative;
+	display: flex;
+	flex-direction: column;
 	overflow: hidden;
-	padding: clamp(1.5rem, 2.5vw, 2rem);
-	border: 1px solid rgba(125, 211, 252, 0.15);
-	border-radius: 22px;
+	padding: clamp(1rem, 1.6vw, 1.3rem);
+	border: 1px solid rgba(255, 255, 255, 0.9);
+	border-radius: 20px;
 	background:
-		linear-gradient(150deg, rgba(11, 31, 92, 0.46) 0%, rgba(5, 14, 38, 0.42) 100%);
+		radial-gradient(58% 65% at 4% 0%, rgba(191, 224, 255, 0.62) 0%, rgba(191, 224, 255, 0) 62%),
+		radial-gradient(52% 58% at 100% 100%, rgba(255, 238, 208, 0.6) 0%, rgba(255, 238, 208, 0) 64%),
+		linear-gradient(145deg, #ffffff 0%, #fbfdff 55%, #fffdf9 100%);
 	box-shadow:
-		inset 0 1px 0 rgba(255, 255, 255, 0.07),
-		0 26px 64px -38px rgba(37, 99, 235, 0.55);
-	-webkit-backdrop-filter: blur(12px) saturate(130%);
-	backdrop-filter: blur(12px) saturate(130%);
+		0 20px 40px -30px rgba(15, 42, 82, 0.4),
+		0 6px 18px -12px rgba(37, 99, 235, 0.18);
 	transition:
 		transform 0.35s var(--nx-ease),
-		border-color 0.3s ease,
 		box-shadow 0.35s ease;
-}
-
-.nx-about__card::before {
-	content: "";
-	position: absolute;
-	top: -45%;
-	right: -22%;
-	width: 62%;
-	height: 120%;
-	border-radius: 50%;
-	background: radial-gradient(circle, rgba(34, 211, 238, 0.15) 0%, rgba(34, 211, 238, 0) 68%);
-	pointer-events: none;
-	transition: opacity 0.35s ease;
-}
-
-.nx-about__card::after {
-	content: "";
-	position: absolute;
-	top: 0;
-	left: 1.6rem;
-	right: 1.6rem;
-	height: 1px;
-	background: linear-gradient(90deg, transparent, rgba(125, 211, 252, 0.5), transparent);
-	pointer-events: none;
 }
 
 .nx-about__card-top {
@@ -223,50 +212,60 @@
 	align-items: center;
 	justify-content: space-between;
 	gap: 1rem;
-	margin-bottom: 1.15rem;
+	margin-bottom: 0.85rem;
 }
 
 .nx-about__card-icon {
 	display: grid;
 	place-items: center;
-	width: 46px;
-	height: 46px;
-	border: 1px solid rgba(34, 211, 238, 0.26);
-	border-radius: 14px;
-	background: linear-gradient(145deg, rgba(34, 211, 238, 0.16) 0%, rgba(37, 99, 235, 0.1) 100%);
-	color: var(--nx-cyan-300);
+	width: 40px;
+	height: 40px;
+	border: 1px solid rgba(255, 255, 255, 0.4);
+	border-radius: 13px;
+	background: linear-gradient(145deg, #2563eb 0%, #0ea5e9 55%, #14b8a6 100%);
+	color: #ffffff;
 	box-shadow:
-		inset 0 1px 0 rgba(255, 255, 255, 0.12),
-		0 10px 22px -14px rgba(34, 211, 238, 0.55);
+		inset 0 1px 0 rgba(255, 255, 255, 0.35),
+		0 10px 20px -10px rgba(37, 99, 235, 0.55);
 	transition:
 		transform 0.35s var(--nx-ease),
-		border-color 0.3s ease;
+		border-color 0.3s ease,
+		box-shadow 0.3s ease;
+}
+
+.nx-about__card-icon svg {
+	width: 20px;
+	height: 20px;
 }
 
 .nx-about__card-index {
-	font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-	font-size: 0.68rem;
-	font-weight: 600;
-	letter-spacing: 0.14em;
-	color: rgba(165, 216, 255, 0.42);
+	padding: 0.28rem 0.58rem;
+	border: 1px solid rgba(14, 165, 233, 0.16);
+	border-radius: 999px;
+	background: linear-gradient(145deg, rgba(224, 242, 254, 0.95), rgba(204, 251, 241, 0.85));
+	font-family: var(--nx-font-heading);
+	font-size: 0.62rem;
+	font-weight: 700;
+	letter-spacing: 0.12em;
+	color: #0e7490;
 }
 
 .nx-about__card-title {
-	margin: 0 0 0.6rem;
+	margin: 0 0 0.55rem;
 	font-family: var(--nx-font-heading);
-	font-size: clamp(1.18rem, 1.55vw, 1.38rem);
-	font-weight: 600;
+	font-size: clamp(1.1rem, 1.45vw, 1.25rem);
+	font-weight: 700;
 	line-height: 1.2;
-	letter-spacing: -0.015em;
-	color: var(--nx-white);
+	letter-spacing: -0.025em;
+	color: #0f2747;
 }
 
 .nx-about__card-text {
 	margin: 0;
 	font-family: var(--nx-font-body);
-	font-size: 0.98rem;
-	line-height: 1.7;
-	color: var(--nx-text-muted);
+	font-size: clamp(0.86rem, 0.95vw, 0.92rem);
+	line-height: 1.62;
+	color: #52627a;
 	text-wrap: pretty;
 }
 
@@ -279,18 +278,21 @@
 		transform: translateX(4px);
 	}
 
-	.nx-about__card:hover {
-		transform: translateY(-4px);
-		border-color: rgba(125, 211, 252, 0.34);
+	.nx-about__card:hover,
+	.nx-about__card.is-visible:hover {
+		transform: translateY(-5px);
 		box-shadow:
-			inset 0 1px 0 rgba(255, 255, 255, 0.09),
-			0 32px 72px -36px rgba(37, 99, 235, 0.7),
-			0 0 34px rgba(34, 211, 238, 0.1);
+			0 28px 52px -28px rgba(15, 42, 82, 0.42),
+			0 12px 26px -16px rgba(37, 99, 235, 0.28);
 	}
 
-	.nx-about__card:hover .nx-about__card-icon {
+	.nx-about__card:hover .nx-about__card-icon,
+	.nx-about__card.is-visible:hover .nx-about__card-icon {
 		transform: translateY(-2px) scale(1.04);
-		border-color: rgba(103, 232, 249, 0.5);
+		border-color: rgba(255, 255, 255, 0.65);
+		box-shadow:
+			inset 0 1px 0 rgba(255, 255, 255, 0.45),
+			0 14px 24px -12px rgba(37, 99, 235, 0.65);
 	}
 }
 
@@ -332,6 +334,8 @@
 
 	.nx-about__pillars {
 		gap: 0.85rem;
+		padding: 0.85rem;
+		border-radius: 26px;
 	}
 
 	.nx-about__card {
@@ -347,7 +351,9 @@
 	}
 
 	.nx-about__card:hover,
+	.nx-about__card.is-visible:hover,
 	.nx-about__card:hover .nx-about__card-icon,
+	.nx-about__card.is-visible:hover .nx-about__card-icon,
 	.nx-about__cta:hover svg {
 		transform: none;
 	}

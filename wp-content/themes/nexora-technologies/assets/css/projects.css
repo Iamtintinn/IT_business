@@ -60,16 +60,16 @@
 	display: grid;
 	grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
 	align-items: end;
-	gap: clamp(2rem, 5vw, 4.5rem);
+	gap: clamp(1.5rem, 4vw, 3rem);
 }
 
 .nx-scan__eyebrow {
 	display: inline-flex;
 	align-items: center;
 	gap: 0.7rem;
-	margin: 0 0 1.15rem;
+	margin: 0 0 0.85rem;
 	font-family: var(--nx-font-heading);
-	font-size: 0.73rem;
+	font-size: 0.65rem;
 	font-weight: 700;
 	line-height: 1;
 	letter-spacing: 0.2em;
@@ -79,7 +79,7 @@
 
 .nx-scan__eyebrow::before {
 	content: "";
-	width: 1.9rem;
+	width: 1.5rem;
 	height: 1px;
 	background: var(--nx-cyan-400);
 	box-shadow: 0 0 12px rgba(34, 211, 238, 0.75);
@@ -88,9 +88,9 @@
 .nx-scan__title {
 	margin: 0;
 	font-family: var(--nx-font-heading);
-	font-size: clamp(2.25rem, 4.9vw, 4.05rem);
+	font-size: clamp(1.7rem, 3.2vw, 2.5rem);
 	font-weight: 700;
-	line-height: 0.99;
+	line-height: 1.04;
 	letter-spacing: -0.045em;
 	text-wrap: balance;
 }
@@ -118,15 +118,15 @@
 }
 
 .nx-scan__copy {
-	max-width: 35rem;
-	padding-bottom: 0.3rem;
+	max-width: 31rem;
+	padding-bottom: 0.2rem;
 }
 
 .nx-scan__desc {
 	margin: 0;
 	font-family: var(--nx-font-body);
-	font-size: clamp(1rem, 1.3vw, 1.08rem);
-	line-height: 1.7;
+	font-size: clamp(0.88rem, 1.05vw, 0.96rem);
+	line-height: 1.6;
 	color: var(--nx-text-muted);
 	text-wrap: pretty;
 }
@@ -135,17 +135,17 @@
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
-	gap: 0.65rem;
-	min-height: 3.05rem;
-	margin-top: clamp(1.35rem, 2.4vw, 1.85rem);
-	padding: 0.85rem 1.45rem;
+	gap: 0.5rem;
+	min-height: 2.45rem;
+	margin-top: clamp(0.95rem, 1.8vw, 1.3rem);
+	padding: 0.62rem 1.05rem;
 	border-radius: 999px;
 	background-image: linear-gradient(120deg, #2563eb 0%, #1d4ed8 42%, #0ea5e9 100%);
 	background-size: 170% 100%;
 	background-position: 0% 50%;
 	color: var(--nx-white);
 	font-family: var(--nx-font-heading);
-	font-size: 0.95rem;
+	font-size: 0.84rem;
 	font-weight: 600;
 	line-height: 1;
 	letter-spacing: 0.01em;
@@ -161,8 +161,8 @@
 }
 
 .nx-scan__cta svg {
-	width: 1.05rem;
-	height: 1.05rem;
+	width: 0.92rem;
+	height: 0.92rem;
 	flex: none;
 	transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -193,9 +193,9 @@
 .nx-scan__stage {
 	position: relative;
 	width: 100%;
-	max-width: 70rem;
-	height: 600px;
-	margin: clamp(2.75rem, 6vw, 4.5rem) auto 0;
+	max-width: 60rem;
+	height: 372px;
+	margin: clamp(1.75rem, 4vw, 3rem) auto 0;
 	outline: none;
 	cursor: grab;
 	touch-action: pan-y;
@@ -558,24 +558,24 @@
 	}
 
 	.nx-scan__eyebrow {
-		margin-bottom: 0.95rem;
-		font-size: 0.68rem;
+		margin-bottom: 0.75rem;
+		font-size: 0.62rem;
 	}
 
 	.nx-scan__title {
-		font-size: clamp(2.1rem, 10vw, 2.85rem);
-		line-height: 1.02;
+		font-size: clamp(1.55rem, 7.6vw, 2.15rem);
+		line-height: 1.06;
 	}
 
 	.nx-scan__desc {
-		font-size: 0.98rem;
-		line-height: 1.65;
+		font-size: 0.9rem;
+		line-height: 1.6;
 	}
 
 	.nx-scan__cta {
-		min-height: 2.9rem;
-		padding: 0.8rem 1.25rem;
-		font-size: 0.9rem;
+		min-height: 2.4rem;
+		padding: 0.62rem 1.05rem;
+		font-size: 0.82rem;
 	}
 
 	.nx-scan__meter {

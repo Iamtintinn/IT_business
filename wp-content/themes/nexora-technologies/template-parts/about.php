@@ -47,10 +47,11 @@ $about = nexora_about_defaults();
 			<article class="nx-about__card" data-nx-reveal="scale">
 				<div class="nx-about__card-top">
 					<span class="nx-about__card-icon" aria-hidden="true">
-						<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false">
-							<circle cx="12" cy="12" r="9"></circle>
-							<circle cx="12" cy="12" r="5"></circle>
-							<circle cx="12" cy="12" r="1.2" fill="currentColor" stroke="none"></circle>
+						<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+							<circle cx="11" cy="13" r="7.5"></circle>
+							<circle cx="11" cy="13" r="3"></circle>
+							<path d="M11 13 20 4"></path>
+							<path d="M15.5 4H20v4.5"></path>
 						</svg>
 					</span>
 					<span class="nx-about__card-index" aria-hidden="true">01</span>
@@ -62,9 +63,10 @@ $about = nexora_about_defaults();
 			<article class="nx-about__card" data-nx-reveal="scale">
 				<div class="nx-about__card-top">
 					<span class="nx-about__card-icon" aria-hidden="true">
-						<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+						<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" focusable="false">
 							<path d="M2.5 12s3.5-6.5 9.5-6.5S21.5 12 21.5 12s-3.5 6.5-9.5 6.5S2.5 12 2.5 12Z"></path>
-							<circle cx="12" cy="12" r="2.6"></circle>
+							<circle cx="12" cy="12" r="3"></circle>
+							<circle cx="13.1" cy="10.9" r="0.8" fill="currentColor" stroke="none"></circle>
 						</svg>
 					</span>
 					<span class="nx-about__card-index" aria-hidden="true">02</span>

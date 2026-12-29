@@ -15,7 +15,7 @@
 	var STAGE_H = 600;
 	var CARD_TOP = 80;
 	var AUTO_SPEED = 42;
-	var MAX_SCALE = 0.84;
+	var MAX_SCALE = 0.62;
 	var BEAM_RATIO = 0.62;
 	var MAX_PARTICLES = 110;
 
